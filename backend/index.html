@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group 5 E-Commerce Sprint 3 - Code Tutorial แบบไทย</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #fff;
+        --surface2: #f0f0f0;
+        --text: #1a1a1a;
+        --text2: #555;
+        --border: #ddd;
+        --accent: #2563eb;
+        --accent2: #7c3aed;
+        --yellow: #fef3c7;
+        --yellow-border: #f59e0b;
+        --green: #d1fae5;
+        --green-border: #10b981;
+        --red: #fee2e2;
+        --red-border: #ef4444;
+        --blue: #dbeafe;
+        --blue-border: #3b82f6;
+        --code-bg: #1e293b;
+        --code-text: #e2e8f0;
+        --tab-bg: #e5e7eb;
+        --tab-active: #fff;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.12);
+        --radius: 10px;
+        --radius-sm: 6px;
+        --transition: 0.2s ease;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f172a;
+          --surface: #1e293b;
+          --surface2: #273449;
+          --text: #e2e8f0;
+          --text2: #94a3b8;
+          --border: #334155;
+          --accent: #60a5fa;
+          --accent2: #a78bfa;
+          --yellow: #422006;
+          --yellow-border: #ca8a04;
+          --green: #052e16;
+          --green-border: #22c55e;
+          --red: #450a0a;
+          --red-border: #f87171;
+          --blue: #172554;
+          --blue-border: #60a5fa;
+          --code-bg: #0f172a;
+          --code-text: #cbd5e1;
+          --tab-bg: #1e293b;
+          --tab-active: #273449;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+          --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "IBM Plex Sans Thai", "Sarabun", "Noto Sans Thai", system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      header {
+        text-align: center;
+        padding: 28px 16px 12px;
+        border-bottom: 2px solid var(--border);
+        margin-bottom: 16px;
+      }
+      header h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      header .sub {
+        color: var(--text2);
+        font-size: 0.95rem;
+        margin-top: 4px;
+      }
+      /* TABS */
+      .tab-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 20px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--bg);
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .tab-btn {
+        padding: 10px 16px;
+        border: none;
+        background: var(--tab-bg);
+        color: var(--text2);
+        cursor: pointer;
+        border-radius: var(--radius-sm);
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: var(--transition);
+        white-space: nowrap;
+        font-family: inherit;
+      }
+      .tab-btn:hover {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+      .tab-content {
+        display: none;
+        animation: fadeSlide 0.3s ease;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* CARDS */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+      }
+      .card h2 {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+        border-left: 4px solid var(--accent);
+        padding-left: 12px;
+      }
+      .card h3 {
+        font-size: 1.05rem;
+        margin: 12px 0 6px;
+        color: var(--accent2);
+      }
+      /* CODE BLOCK */
+      .code-block {
+        background: var(--code-bg);
+        color: var(--code-text);
+        border-radius: var(--radius-sm);
+        padding: 14px 16px;
+        font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+        font-size: 0.82rem;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+        margin: 8px 0;
+        position: relative;
+      }
+      .code-block .keyword {
+        color: #c084fc;
+      }
+      .code-block .string {
+        color: #86efac;
+      }
+      .code-block .comment {
+        color: #64748b;
+        font-style: italic;
+      }
+      .code-block .func {
+        color: #fde047;
+      }
+      .code-block .number {
+        color: #fb923c;
+      }
+      /* ANNOTATION */
+      .anno {
+        margin: 4px 0 12px 8px;
+        padding: 8px 12px;
+        border-radius: var(--radius-sm);
+        font-size: 0.88rem;
+        border-left: 3px solid var(--yellow-border);
+        background: var(--yellow);
+        color: #92400e;
+      }
+      @media (prefers-color-scheme: dark) {
+        .anno {
+          color: #fde68a;
+        }
+      }
+      .anno.green {
+        border-left-color: var(--green-border);
+        background: var(--green);
+        color: #065f46;
+      }
+      @media (prefers-color-scheme: dark) {
+        .anno.green {
+          color: #6ee7b7;
+        }
+      }
+      .anno.red {
+        border-left-color: var(--red-border);
+        background: var(--red);
+        color: #991b1b;
+      }
+      @media (prefers-color-scheme: dark) {
+        .anno.red {
+          color: #fca5a5;
+        }
+      }
+      .anno.blue {
+        border-left-color: var(--blue-border);
+        background: var(--blue);
+        color: #1e40af;
+      }
+      @media (prefers-color-scheme: dark) {
+        .anno.blue {
+          color: #93c5fd;
+        }
+      }
+      /* BADGE */
+      .badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin: 2px;
+      }
+      .badge.get {
+        background: #dbeafe;
+        color: #1d4ed8;
+      }
+      .badge.post {
+        background: #d1fae5;
+        color: #065f46;
+      }
+      .badge.put {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .badge.delete {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .badge.patch {
+        background: #ede9fe;
+        color: #5b21b6;
+      }
+      /* ENDPOINT ROW */
+      .ep-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        background: var(--surface2);
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        margin: 4px 0;
+        transition: var(--transition);
+        font-size: 0.9rem;
+        font-weight: 500;
+        flex-wrap: wrap;
+        border: 1px solid transparent;
+      }
+      .ep-row:hover {
+        border-color: var(--accent);
+        box-shadow: var(--shadow);
+      }
+      .ep-row .method {
+        font-weight: 700;
+        min-width: 55px;
+        text-align: center;
+      }
+      .ep-detail {
+        display: none;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        margin-top: -5px;
+        margin-bottom: 10px;
+        background: var(--surface);
+      }
+      .ep-detail.open {
+        display: block;
+        animation: fadeSlide 0.25s ease;
+      }
+      /* STATE MACHINE */
+      .state-machine {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+      .state-box {
+        padding: 16px 24px;
+        border-radius: var(--radius);
+        font-weight: 700;
+        text-align: center;
+        min-width: 100px;
+        border: 3px solid var(--border);
+        background: var(--surface);
+      }
+      .state-box.pending {
+        border-color: #f59e0b;
+        background: #fef3c7;
+      }
+      .state-box.paid {
+        border-color: #10b981;
+        background: #d1fae5;
+      }
+      .state-box.canceled {
+        border-color: #ef4444;
+        background: #fee2e2;
+      }
+      .state-arrow {
+        font-size: 2rem;
+        color: var(--text2);
+        font-weight: 700;
+      }
+      .state-blocked {
+        color: #ef4444;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-align: center;
+        border: 2px dashed #ef4444;
+        padding: 8px;
+        border-radius: var(--radius-sm);
+        background: #fee2e2;
+      }
+      /* FLASHCARD */
+      .flashcard-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: center;
+      }
+      .flashcard {
+        width: 300px;
+        height: 200px;
+        perspective: 800px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .flashcard-inner {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.5s ease;
+      }
+      .flashcard.flipped .flashcard-inner {
+        transform: rotateY(180deg);
+      }
+      .flashcard-front,
+      .flashcard-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        text-align: center;
+        font-weight: 600;
+        box-shadow: var(--shadow-lg);
+        border: 2px solid var(--border);
+        font-size: 0.9rem;
+        overflow-y: auto;
+      }
+      .flashcard-front {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .flashcard-back {
+        background: var(--accent);
+        color: #fff;
+        transform: rotateY(180deg);
+        font-size: 0.82rem;
+        font-weight: 400;
+        flex-direction: column;
+        gap: 6px;
+        text-align: left;
+        align-items: flex-start;
+      }
+      .flashcard-back .code-block {
+        font-size: 0.7rem;
+        padding: 8px;
+        width: 100%;
+      }
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .tab-btn {
+          font-size: 0.75rem;
+          padding: 8px 10px;
+        }
+        .flashcard {
+          width: 100%;
+          max-width: 340px;
+          height: 180px;
+        }
+        .state-machine {
+          flex-direction: column;
+        }
+        .state-arrow {
+          transform: rotate(90deg);
+        }
+        .code-block {
+          font-size: 0.72rem;
+          padding: 10px;
+        }
+      }
+      /* TECH CARDS */
+      .tech-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 10px 0;
+      }
+      .tech-card {
+        background: var(--surface2);
+        border-radius: var(--radius-sm);
+        padding: 12px 16px;
+        flex: 1 1 180px;
+        min-width: 140px;
+        border: 1px solid var(--border);
+      }
+      .tech-card strong {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--accent);
+      }
+      .arch-diagram {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .arch-box {
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        border: 2px solid var(--border);
+        text-align: center;
+        min-width: 70px;
+      }
+      .arch-arrow {
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 16px 0;
+      }
+      .emoji-icon {
+        font-size: 1.4rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🛒 Group 5 E-Commerce Sprint 3</h1>
+        <p class="sub">
+          คู่มืออธิบายโค้ดทุกบรรทัด • สำหรับมือใหม่ • ภาษาไทยทั้งหมด
+        </p>
+      </header>
+
+      <!-- TAB NAVIGATION -->
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="tab1">📋 1. ภาพรวม</button>
+        <button class="tab-btn" data-tab="tab2">🔐 2. Middleware</button>
+        <button class="tab-btn" data-tab="tab3">🗄️ 3. Models</button>
+        <button class="tab-btn" data-tab="tab4">
+          🌐 4. Routes & Controllers
+        </button>
+        <button class="tab-btn" data-tab="tab5">📦 5. ระบบจองสินค้า</button>
+        <button class="tab-btn" data-tab="tab6">🔄 6. Order Status Flow</button>
+        <button class="tab-btn" data-tab="tab7">❓ 7. Q&A</button>
+      </nav>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-content active" id="tab1">
+        <div class="card">
+          <h2>🏗️ Architecture Diagram</h2>
+          <div class="arch-diagram">
+            <div class="arch-box">📥 Request</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">🛡️ helmet</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">🌍 cors</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">📄 json()</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">🍪 cookieParser</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">⏱️ rateLimiter</div>
+            <span class="arch-arrow">→</span>
+            <div
+              class="arch-box"
+              style="border-color: #7c3aed; background: #ede9fe"
+            >
+              🎯 Router
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box" style="border-color: #10b981">
+              🧠 Controller
+            </div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box" style="border-color: #f59e0b">🗃️ Model</div>
+            <span class="arch-arrow">→</span>
+            <div class="arch-box">💾 MongoDB</div>
+          </div>
+          <div style="text-align: center; margin-top: 8px">
+            <span
+              style="
+                background: #fee2e2;
+                padding: 4px 10px;
+                border-radius: 12px;
+                font-size: 0.8rem;
+              "
+              >❌ Error → errorHandler</span
+            >
+          </div>
+          <p class="anno green">
+            ลำดับ middleware ใน Express สำคัญมาก! request จะวิ่งผ่าน middleware
+            แต่ละตัวตามลำดับที่ประกาศด้วย <code>app.use()</code> ถ้า helmet
+            ไม่ได้อยู่ตัวแรกสุด อาจมีช่องโหว่ด้านความปลอดภัย
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>📦 Tech Stack — แต่ละ Library ทำอะไร?</h2>
+          <div class="tech-grid">
+            <div class="tech-card">
+              <strong>Express 5</strong>เว็บเฟรมเวิร์กสำหรับ Node.js ใช้สร้าง
+              API server จัดการ request/response
+            </div>
+            <div class="tech-card">
+              <strong>Mongoose 9</strong>ตัวเชื่อม MongoDB ทำให้เขียน query
+              ได้ด้วย JavaScript แบบมี schema บังคับ
+            </div>
+            <div class="tech-card">
+              <strong>jsonwebtoken</strong>สร้างและตรวจสอบ JWT token
+              สำหรับยืนยันตัวตนผู้ใช้
+            </div>
+            <div class="tech-card">
+              <strong>bcrypt</strong>เข้ารหัส (hash) รหัสผ่านก่อนเก็บลง DB
+              ไม่ให้อ่านรหัสผ่านจริงได้
+            </div>
+            <div class="tech-card">
+              <strong>cookie-parser</strong>อ่าน/เขียน cookie จาก browser
+              ได้ง่าย ๆ
+            </div>
+            <div class="tech-card">
+              <strong>cors</strong>กำหนดว่า frontend domain ไหนเรียก API ได้บ้าง
+            </div>
+            <div class="tech-card">
+              <strong>helmet</strong>ตั้ง security headers ป้องกัน XSS,
+              clickjacking และอื่น ๆ
+            </div>
+            <div class="tech-card">
+              <strong>express-rate-limit</strong>จำกัดจำนวน request จาก IP
+              เดียวกัน ป้องกัน brute-force
+            </div>
+            <div class="tech-card">
+              <strong>dotenv</strong>อ่านค่าจากไฟล์ .env เข้าสู่ process.env
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🚀 วิธี Run Project</h2>
+          <div class="code-block">
+            <span class="comment"># ติดตั้ง dependencies ทั้งหมด</span>
+            npm install
+
+            <span class="comment"
+              ># รัน server แบบ development (watch mode + อ่าน .env)</span
+            >
+            npm run dev
+
+            <span class="comment"># รัน server แบบ production</span>
+            npm start
+
+            <span class="comment"># Seed ข้อมูลผู้ใช้ทดสอบ 10 คน</span>
+            npm run userseed
+          </div>
+          <p class="anno">
+            <strong>npm run dev</strong> — ใช้ flag
+            <code>--env-file=.env</code> เพื่ออ่าน environment variables และ
+            <code>--watch</code> เพื่อ restart อัตโนมัติเมื่อไฟล์เปลี่ยน<br />
+            <strong>npm start</strong> — รัน
+            <code>node src/server.js</code> สำหรับ production<br />
+            <strong>npm run userseed</strong> — เพิ่มผู้ใช้ทดสอบ 10
+            คนที่มีที่อยู่จริงตามจังหวัดต่าง ๆ
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 2: MIDDLEWARE -->
+      <div class="tab-content" id="tab2">
+        <div class="card">
+          <h2>📄 server.js — Entry Point ของระบบ</h2>
+          <div class="code-block">
+            <span class="keyword">import</span>
+            <span class="string">"dotenv/config"</span>;
+            <span class="keyword">import</span> express
+            <span class="keyword">from</span>
+            <span class="string">"express"</span>;
+            <span class="keyword">import</span> cors
+            <span class="keyword">from</span>
+            <span class="string">"cors"</span>;
+            <span class="keyword">import</span> helmet
+            <span class="keyword">from</span>
+            <span class="string">"helmet"</span>;
+            <span class="keyword">import</span> cookieParser
+            <span class="keyword">from</span>
+            <span class="string">"cookie-parser"</span>;
+
+            <span class="keyword">const</span> app =
+            <span class="func">express</span>(); app.<span class="func"
+              >use</span
+            >(<span class="func">helmet</span>());
+            <span class="comment">// ลำดับที่ 1</span> app.<span class="func"
+              >use</span
+            >(<span class="func">cors</span>(corsOptions));
+            <span class="comment">// ลำดับที่ 2</span> app.<span class="func"
+              >use</span
+            >(express.<span class="func">json</span>());
+            <span class="comment">// ลำดับที่ 3</span> app.<span class="func"
+              >use</span
+            >(<span class="func">cookieParser</span>());
+            <span class="comment">// ลำดับที่ 4</span> app.<span class="func"
+              >use</span
+            >(limiter); <span class="comment">// ลำดับที่ 5</span> app.<span
+              class="func"
+              >use</span
+            >(<span class="string">"/api"</span>, apiRoutes);
+            <span class="comment">// ลำดับที่ 6</span> app.<span class="func"
+              >use</span
+            >(errorHandler); <span class="comment">// ลำดับสุดท้าย</span>
+          </div>
+          <p class="anno green">
+            <strong>ทำไมต้องเรียงแบบนี้?</strong><br />1️⃣
+            <strong>helmet</strong> ต้องมาก่อนสุด → ตั้ง security headers ก่อน
+            response ทุกอัน<br />2️⃣ <strong>cors</strong> ต้องมาก่อน routes →
+            ไม่งั้น preflight request จะถูก block<br />3️⃣
+            <strong>express.json()</strong> ต้องมาก่อน routes → เพื่อ parse JSON
+            body เข้า req.body<br />4️⃣ <strong>cookieParser</strong> ต้องมาก่อน
+            auth middleware → auth อ่าน cookie ได้<br />5️⃣
+            <strong>limiter</strong> ต้องมาก่อน routes → นับ request ก่อนเข้า
+            controller<br />6️⃣ <strong>errorHandler</strong> ต้องอยู่ท้ายสุด →
+            ดักทุก error ที่หลุดมา
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>🔐 authUser.js — ตรวจสอบ JWT Token</h2>
+          <div class="code-block">
+            <span class="keyword">export const</span> authUser =
+            <span class="keyword">async</span> (req, res, next) => {
+            <span class="keyword">try</span> {
+            <span class="keyword">const</span> token = req.cookies.accessToken;
+            <span class="keyword">if</span> (!token)
+            <span class="keyword">return</span> res.<span class="func"
+              >status</span
+            >(<span class="number">401</span>).<span class="func">json</span
+            >({...}); <span class="keyword">const</span> decodedToken =
+            jwt.<span class="func">verify</span>(token, process.env.JWT_SECRET);
+            req.user = { userId: decodedToken.userId, role: decodedToken.role };
+            <span class="func">next</span>(); }
+            <span class="keyword">catch</span> (error) { ... } };
+          </div>
+          <p class="anno">
+            📌 <strong>req.cookies.accessToken</strong> — อ่าน JWT จาก httpOnly
+            cookie ที่ browser แนบมาอัตโนมัติทุก request<br />
+            📌 <strong>jwt.verify()</strong> — ตรวจสอบลายเซ็น + วันหมดอายุ ถ้า
+            token ถูกแก้หรือหมดอายุ จะ throw error<br />
+            📌 <strong>req.user = {...}</strong> — แนบข้อมูล user ติดไปกับ
+            request object ให้ controller ใช้ต่อได้
+          </p>
+          <p class="anno red">
+            <strong>⚠️ สำคัญ:</strong> JWT secret ต้องเก็บใน .env ห้าม commit
+            ขึ้น git! ถ้า secret รั่วไหล ใครก็ปลอม token ได้
+          </p>
+          <p class="anno blue">
+            🔗 ไฟล์นี้ถูก import ใน routes ทุกไฟล์ที่ต้องการ auth guard เช่น
+            cart.routes.js, order.routes.js
+          </p>
+
+          <h3>adminOnly — Guard สำหรับ Admin</h3>
+          <div class="code-block">
+            <span class="keyword">export const</span> adminOnly = (req, res,
+            next) => { <span class="keyword">if</span> (req.user?.role !==
+            <span class="string">"admin"</span>) {
+            <span class="keyword">return</span> res.<span class="func"
+              >status</span
+            >(<span class="number">403</span>).<span class="func">json</span
+            >({...}); } <span class="func">next</span>(); };
+          </div>
+          <p class="anno">
+            ใช้ต่อจาก authUser — ตรวจว่า role เป็น "admin" ไหม ถ้าไม่ใช่ ส่ง 403
+            Forbidden กลับทันที
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>⚠️ error.middleware.js — จัดการ Error แบบรวมศูนย์</h2>
+          <div class="code-block">
+            <span class="keyword">export const</span> errorHandler = (err, req,
+            res, next) => { <span class="keyword">let</span> statusCode =
+            err.status || <span class="number">500</span>;
+            <span class="keyword">let</span> message = err.message ||
+            <span class="string">"Internal Server Error!"</span>;
+
+            <span class="comment"
+              >// จัดการ CastError → ID format ไม่ถูกต้อง</span
+            >
+            <span class="keyword">if</span> (err.name ===
+            <span class="string">"CastError"</span>) { statusCode =
+            <span class="number">400</span>; ... }
+
+            <span class="comment"
+              >// จัดการ ValidationError → field ที่ required หายไป</span
+            >
+            <span class="keyword">if</span> (err.name ===
+            <span class="string">"ValidationError"</span>) { ... }
+
+            <span class="comment"
+              >// จัดการ Duplicate key → email หรือ productname ซ้ำ</span
+            >
+            <span class="keyword">if</span> (err.code ===
+            <span class="number">11000</span>) { statusCode =
+            <span class="number">400</span>; ... } res.<span class="func"
+              >status</span
+            >(statusCode).<span class="func">json</span>({ success:
+            <span class="keyword">false</span>, error: {...} }); };
+          </div>
+          <p class="anno green">
+            <strong>ทำไมต้องมี?</strong> แทนที่จะเขียน try/catch และส่ง error
+            response ในทุก controller แยกกัน → เรารวม logic จัดการ error
+            ไว้ที่เดียว ทำให้ response format สม่ำเสมอ และ frontend จัดการง่าย
+          </p>
+          <p class="anno blue">
+            🔗 ทุก controller เรียก <code>next(error)</code> → error
+            จะวิ่งมาที่ฟังก์ชันนี้โดยอัตโนมัติ เพราะ Express รู้ว่านี่คือ
+            error-handling middleware (มี 4 parameters)
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>⏱️ rateLimiter.js — จำกัด Request</h2>
+          <div class="code-block">
+            <span class="keyword">export const</span> limiter =
+            <span class="func">rateLimit</span>({ windowMs:
+            <span class="number">15</span> * <span class="number">60</span> *
+            <span class="number">1000</span>,
+            <span class="comment">// 15 นาที</span> max:
+            <span class="number">500</span>,
+            <span class="comment">// ต่อ IP</span> });
+          </div>
+          <p class="anno">
+            แต่ละ IP address เรียก API ได้ไม่เกิน 500 ครั้งใน 15 นาที ถ้าเกิน
+            จะได้ response 429 Too Many Requests — ป้องกัน bot หรือ brute-force
+            attack
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 3: MODELS -->
+      <div class="tab-content" id="tab3">
+        <div class="card">
+          <h2>👤 User Model</h2>
+          <div class="code-block">
+            <span class="keyword">const</span> userSchema =
+            <span class="keyword">new</span> mongoose.<span class="func"
+              >Schema</span
+            >({ username: { type: <span class="keyword">String</span>, required:
+            <span class="keyword">true</span> }, email: { type:
+            <span class="keyword">String</span>, required:
+            <span class="keyword">true</span>, unique:
+            <span class="keyword">true</span> }, password: { type:
+            <span class="keyword">String</span>, required:
+            <span class="keyword">true</span>, minlength:
+            <span class="number">8</span>, select:
+            <span class="keyword">false</span> }, tel: { type:
+            <span class="keyword">String</span>, required:
+            <span class="keyword">true</span> }, role: { type:
+            <span class="keyword">String</span>, enum: [<span class="string"
+              >"user"</span
+            >, <span class="string">"admin"</span>], default:
+            <span class="string">"user"</span> }, address: [addressSchema], }, {
+            timestamps: <span class="keyword">true</span> });
+          </div>
+          <p class="anno">
+            <strong>select: false</strong> — เวลา query User ปกติ (find,
+            findById) password จะไม่ถูกส่งกลับมา
+            <strong>ยกเว้น</strong> เราจะใช้
+            <code>.select("+password")</code> ตอน login
+            เพื่อเอารหัสผ่านมาเปรียบเทียบ
+          </p>
+          <p class="anno green">
+            <strong>unique: true บน email</strong> — MongoDB สร้าง index
+            ให้อัตโนมัติ และถ้ามี email ซ้ำ จะ throw error code 11000 →
+            errorHandler จัดการให้
+          </p>
+
+          <h3>🔒 Bcrypt Pre-Save Hook</h3>
+          <div class="code-block">
+            userSchema.<span class="func">pre</span>(<span class="string"
+              >"save"</span
+            >, <span class="keyword">async function</span>() {
+            <span class="keyword">if</span> (!<span class="keyword">this</span
+            >.<span class="func">isModified</span>(<span class="string"
+              >"password"</span
+            >)) <span class="keyword">return</span>;
+            <span class="keyword">this</span>.password =
+            <span class="keyword">await</span> bcrypt.<span class="func"
+              >hash</span
+            >(<span class="keyword">this</span>.password,
+            <span class="number">12</span>); });
+          </div>
+          <p class="anno">
+            ก่อน save ทุกครั้ง → เช็คว่า password ถูกแก้ไขไหม? ถ้าใช่ → hash
+            ด้วย bcrypt (salt rounds=12) → เก็บเฉพาะค่า hash ลง DB
+            <strong>ไม่เก็บรหัสผ่านจริง</strong>
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>🛒 Cart Model — TTL Index</h2>
+          <div class="code-block">
+            <span class="keyword">const</span> cartSchema =
+            <span class="keyword">new</span> mongoose.<span class="func"
+              >Schema</span
+            >({ userId: { type: ObjectId, ref:
+            <span class="string">"User"</span>, required:
+            <span class="keyword">true</span>, unique:
+            <span class="keyword">true</span> }, items: [{ productId, quantity,
+            price, name, imageUrl }], }, { timestamps:
+            <span class="keyword">true</span> }); cartSchema.<span class="func"
+              >index</span
+            >({ updatedAt: <span class="number">1</span> }, {
+            expireAfterSeconds: <span class="number">86400</span> });
+            <span class="comment">// 1 วัน</span>
+          </div>
+          <p class="anno">
+            <strong>TTL Index (Time-To-Live)</strong> — ถ้า cart ไม่มี activity
+            (updatedAt ไม่เปลี่ยน) เกิน 1 วัน → MongoDB จะลบ document
+            นั้นอัตโนมัติ → คืน stock ที่จองไว้
+          </p>
+          <p class="anno green">
+            <strong>ทำไมต้องมี?</strong> ป้องกันสินค้าค้างในตะกร้าตลอดไป (stock
+            reservation leak) — ถ้าผู้ใช้ทิ้งตะกร้าไว้ ระบบจะคืน stock
+            ให้โดยอัตโนมัติหลัง 1 วัน
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>📦 Product Model — Soft Delete</h2>
+          <div class="code-block">
+            isActive: { type: <span class="keyword">Boolean</span>, default:
+            <span class="keyword">true</span> }
+          </div>
+          <p class="anno green">
+            <strong>Soft Delete คืออะไร?</strong> แทนที่จะลบ document ออกจาก DB
+            จริง ๆ (hard delete) → เราแค่ตั้ง isActive=false →
+            สินค้าจะไม่โชว์ในหน้า shop แต่ข้อมูลยังอยู่
+            เผื่อต้องกู้คืนหรือดูประวัติ
+          </p>
+          <p class="anno">
+            Controller จะ filter ด้วย <code>{ isActive: true }</code> เสมอตอน
+            query สินค้าให้ลูกค้าเห็น
+          </p>
+        </div>
+
+        <div class="card">
+          <h2>📋 Order Model — Snapshot ข้อมูล</h2>
+          <div class="code-block">
+            <span class="keyword">const</span> orderSchema =
+            <span class="keyword">new</span> mongoose.<span class="func"
+              >Schema</span
+            >({ userId: { type: ObjectId, ref:
+            <span class="string">"User"</span> }, items: [orderItemSchema],
+            <span class="comment"
+              >// snapshot: productname, price, quantity</span
+            >
+            deliveryAddress: { type: addressSchema },
+            <span class="comment">// snapshot ตอน checkout</span> subtotal:
+            <span class="keyword">Number</span>, shippingFee: { default:
+            <span class="number">30</span> }, total:
+            <span class="keyword">Number</span>, paymentMethod: { enum: [<span
+              class="string"
+              >"Cash on Delivery"</span
+            >, <span class="string">"Bank transfer"</span>] }, status: { enum:
+            [<span class="string">"Pending"</span>,
+            <span class="string">"Paid"</span>,
+            <span class="string">"Canceled"</span>], default:
+            <span class="string">"Pending"</span> }, });
+          </div>
+          <p class="anno green">
+            <strong>ทำไมต้อง snapshot?</strong>
+            ถ้าราคาสินค้าเปลี่ยนหรือที่อยู่ผู้ใช้เปลี่ยนทีหลัง → order
+            เก่าต้องไม่เปลี่ยนตาม! เราเลย copy ข้อมูลไว้ตอนสร้าง order
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 4: ROUTES & CONTROLLERS -->
+      <div class="tab-content" id="tab4">
+        <div class="card">
+          <h2>🌐 API Endpoints ทั้งหมด — กดเพื่อดูรายละเอียด</h2>
+
+          <h3>👤 Users</h3>
+          <div class="ep-row" onclick="toggleEp('ep1')">
+            <span class="badge post">POST</span><span>/api/users/login</span
+            ><span style="color: var(--text2)">🔓 ไม่ต้อง auth</span>
+          </div>
+          <div class="ep-detail" id="ep1">
+            <p>
+              <strong>คำอธิบาย:</strong> ผู้ใช้ login ด้วย email + password →
+              ได้ JWT ใน cookie
+            </p>
+            <p class="anno">
+              Controller: userLogin — ค้นหา user ด้วย email →
+              .select("+password") เพื่อดึง password ที่ถูกซ่อน → bcrypt.compare
+              → สร้าง JWT → set cookie httpOnly
+            </p>
+            <p><strong>Request Body:</strong></p>
+            <div class="code-block">
+              { "email": "user1.test@example.com", "password": "pass1234" }
+            </div>
+            <p><strong>Success Response:</strong></p>
+            <div class="code-block">
+              { "success": true, "message": "Login success.", "data": {
+              "_id":"...", "username":"...", "email":"...", "role":"user" } }
+            </div>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep2')">
+            <span class="badge post">POST</span><span>/api/users/logout</span>
+          </div>
+          <div class="ep-detail" id="ep2">
+            <p class="anno">
+              Controller: userLogout — clear cookie "accessToken" → browser ลบ
+              cookie → ครั้งถัดไปที่เรียก API ที่ต้อง auth จะได้ 401
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep3')">
+            <span class="badge get">GET</span><span>/api/users/profile</span
+            ><span style="color: var(--text2)">🔒 ต้อง auth</span>
+          </div>
+          <div class="ep-detail" id="ep3">
+            <p class="anno">
+              Controller: authenUser — ใช้ req.user.userId (จาก authUser
+              middleware) → หา user → ส่งข้อมูลกลับ (ไม่มี password เพราะ
+              select:false)
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep4')">
+            <span class="badge post">POST</span><span>/api/users</span
+            ><span style="color: var(--text2)">🔓 สมัครสมาชิก</span>
+          </div>
+          <div class="ep-detail" id="ep4">
+            <p class="anno">
+              Controller: createUser — ตรวจ email ซ้ำ → User.create() → bcrypt
+              hash อัตโนมัติจาก pre-save hook → hidePassword ก่อนส่ง response
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep5')">
+            <span class="badge get">GET</span
+            ><span>/api/users/me/addresses</span
+            ><span style="color: var(--text2)">🔒</span>
+          </div>
+          <div class="ep-detail" id="ep5">
+            <p class="anno">
+              ดึงที่อยู่ทั้งหมดของ user ที่ login อยู่ — User.findById(userId) →
+              return foundUser.address array
+            </p>
+          </div>
+
+          <h3>🛒 Cart</h3>
+          <div class="ep-row" onclick="toggleEp('ep6')">
+            <span class="badge post">POST</span><span>/api/carts</span
+            ><span style="color: var(--text2)">🔒 เพิ่มสินค้า</span>
+          </div>
+          <div class="ep-detail" id="ep6">
+            <p class="anno green">
+              Controller: addToCart — ตรวจ product exists & active → เรียก
+              getGlobalUnitsReserved() → คำนวณ realAvailableStock → ถ้าพอ →
+              เพิ่ม/อัพเดท item ใน cart → save
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep7')">
+            <span class="badge patch">PATCH</span
+            ><span>/api/carts/quantity/:productId</span
+            ><span style="color: var(--text2)">🔒 ปรับจำนวนแบบ +/-</span>
+          </div>
+          <div class="ep-detail" id="ep7">
+            <p class="anno">
+              Controller: updateCartQuantity — รับ delta (บวก/ลบ) → คำนวณ
+              targetQuantity → ตรวจ stock → อัพเดท
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep8')">
+            <span class="badge delete">DELETE</span><span>/api/carts</span
+            ><span style="color: var(--text2)">🔒 ล้างตะกร้า</span>
+          </div>
+          <div class="ep-detail" id="ep8">
+            <p class="anno">
+              Controller: clearCart — cart.items = [] → save → คืน stock
+              ทั้งหมดที่เคยจองไว้ (เพราะ cart ว่าง = ไม่มีใครจอง)
+            </p>
+          </div>
+
+          <h3>📦 Orders</h3>
+          <div class="ep-row" onclick="toggleEp('ep9')">
+            <span class="badge post">POST</span><span>/api/orders/checkout</span
+            ><span style="color: var(--text2)">🔒 สร้าง order</span>
+          </div>
+          <div class="ep-detail" id="ep9">
+            <p class="anno green">
+              Controller: createOrder — ดึง cart → ตรวจ address → ตรวจ stock ทุก
+              item → snapshot ราคา → สร้าง Order (status:Pending) → clear cart →
+              save
+            </p>
+          </div>
+
+          <div class="ep-row" onclick="toggleEp('ep10')">
+            <span class="badge put">PUT</span><span>/api/orders/:orderId</span
+            ><span style="color: var(--text2)">🔒 อัพเดท order (admin)</span>
+          </div>
+          <div class="ep-detail" id="ep10">
+            <p class="anno red">
+              Controller: updateOrder — ใช้ MongoDB Transaction → Pending→Paid
+              (deduct stock) / Paid→Canceled (return stock) / Pending→Canceled
+              (ไม่ touch stock)
+            </p>
+          </div>
+
+          <h3>🛡️ Admin</h3>
+          <div class="ep-row" onclick="toggleEp('ep11')">
+            <span class="badge get">GET</span><span>/api/admin/stats</span
+            ><span style="color: var(--text2)">🔒 admin only</span>
+          </div>
+          <div class="ep-detail" id="ep11">
+            <p class="anno">
+              Controller: getAdminStats — Promise.all 4 queries พร้อมกัน: นับ
+              products active, นับ users, นับ orders, aggregate หา revenue จาก
+              Paid orders
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: STOCK SYSTEM -->
+      <div class="tab-content" id="tab5">
+        <div class="card">
+          <h2>📦 ระบบจองสินค้า (Stock Reservation)</h2>
+          <h3>🧮 getGlobalUnitsReserved() — หัวใจของระบบ</h3>
+          <div class="code-block">
+            <span class="keyword">export const</span> getGlobalUnitsReserved =
+            <span class="keyword">async</span> (productId) => {
+            <span class="comment">// 1. รวม quantity จากทุก Cart</span>
+            <span class="keyword">const</span> cartResult =
+            <span class="keyword">await</span> Cart.<span class="func"
+              >aggregate</span
+            >([ { $unwind: <span class="string">"$items"</span> }, { $match: {
+            <span class="string">"items.productId"</span>: prodId } }, { $group:
+            { _id: <span class="keyword">null</span>, total: { $sum:
+            <span class="string">"$items.quantity"</span> } } }, ]);
+
+            <span class="comment"
+              >// 2. รวม quantity จากทุก Order ที่ status = "Pending"</span
+            >
+            <span class="keyword">const</span> orderResult =
+            <span class="keyword">await</span> mongoose.<span class="func"
+              >model</span
+            >(<span class="string">"Order"</span>).<span class="func"
+              >aggregate</span
+            >([ { $match: { status: <span class="string">"Pending"</span> } }, {
+            $unwind: <span class="string">"$items"</span> }, { $match: {
+            <span class="string">"items.productId"</span>: prodId } }, { $group:
+            { _id: <span class="keyword">null</span>, total: { $sum:
+            <span class="string">"$items.quantity"</span> } } }, ]);
+
+            <span class="keyword">return</span> (cartResult[<span class="number"
+              >0</span
+            >]?.total || <span class="number">0</span>) + (orderResult[<span
+              class="number"
+              >0</span
+            >]?.total || <span class="number">0</span>); };
+          </div>
+
+          <h3>📐 สูตรคำนวณ Stock ที่เหลือจริง</h3>
+          <div class="code-block">
+            realAvailableStock = product.quantity - (globalUnitsHeld -
+            currentUserQty)
+          </div>
+          <p class="anno green">
+            <strong>ตัวอย่างแบบไทย:</strong><br />
+            🏪 สินค้า "อกไก่" มีในสต็อก <strong>10 ชิ้น</strong><br />
+            👤 คนอื่นจองในตะกร้า <strong>3 ชิ้น</strong><br />
+            👤 ฉันมีในตะกร้าแล้ว <strong>2 ชิ้น</strong><br />
+            📊 globalUnitsHeld = 3 + 2 = <strong>5</strong> (รวมทุกคน)<br />
+            🔢 realAvailableStock = 10 - (5 - 2) = 10 - 3 =
+            <strong>7 ชิ้น</strong><br />
+            ✅ ฉันเพิ่มได้อีก 7 ชิ้น (เพราะ 2 ชิ้นเดิมเป็นของฉัน ไม่นับซ้ำ)
+          </p>
+
+          <h3>📊 MongoDB Aggregate Pipeline คืออะไร?</h3>
+          <p class="anno">
+            Aggregate คือการส่งข้อมูลผ่าน "ท่อ" หลายขั้นตอน (pipeline)
+            แต่ละขั้นตอน transform ข้อมูลทีละนิด
+          </p>
+          <p>
+            <strong>$unwind</strong> — "คลี่" array ออก → ถ้า cart มี items 3
+            ชิ้น → $unwind จะสร้าง 3 แถว (1 แถวต่อ 1 item)<br />
+            <strong>$match</strong> — กรองเอาเฉพาะแถวที่ productId
+            ตรงกับที่เราสนใจ (เหมือน WHERE ใน SQL)<br />
+            <strong>$group</strong> — จับกลุ่มและคำนวณ aggregate function เช่น
+            $sum (เหมือน GROUP BY ใน SQL)
+          </p>
+          <p class="anno blue">
+            🔗 ทำไมต้องรวมทั้ง Cart และ Order (Pending)? เพราะทั้ง 2 ที่คือ
+            "สินค้าที่ถูกจองแล้ว" — Cart คือยังไม่ checkout, Order Pending คือ
+            checkout แล้วแต่ยังไม่จ่าย
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 6: ORDER STATUS FLOW -->
+      <div class="tab-content" id="tab6">
+        <div class="card">
+          <h2>🔄 State Machine — Order Status</h2>
+          <div class="state-machine">
+            <div class="state-box pending">📝 Pending</div>
+            <span class="state-arrow">→</span>
+            <div class="state-box paid">✅ Paid</div>
+            <span class="state-arrow" style="color: #ef4444">→</span>
+            <div class="state-box canceled">❌ Canceled</div>
+          </div>
+          <div style="text-align: center">
+            <span class="state-arrow">↘</span>
+            <div class="state-box canceled" style="display: inline-block">
+              ❌ Canceled
+            </div>
+            <span style="display: block; margin-top: 4px"
+              >(จาก Pending โดยตรง)</span
+            >
+          </div>
+          <div
+            class="state-blocked"
+            style="max-width: 400px; margin: 12px auto"
+          >
+            🚫 BLOCKED: Paid → Pending<br />🚫 BLOCKED: Canceled → Pending
+          </div>
+
+          <h3>📝 Pending → ✅ Paid (จ่ายเงินแล้ว)</h3>
+          <p class="anno green">
+            <strong>เกิดอะไรกับ stock:</strong> หัก stock จริง!
+            เพราะลูกค้าจ่ายเงินแล้ว → สินค้าต้องส่ง →
+            <code>$inc: { quantity: -item.quantity }</code><br />
+            <strong>Trigger:</strong> Admin เรียก PUT /api/orders/:orderId →
+            body: { status: "Paid" }<br />
+            <strong>ใช้ MongoDB Transaction:</strong> ถ้าหัก stock ไม่สำเร็จ
+            (สินค้าหมดระหว่างทาง) → rollback ทั้งหมด
+          </p>
+
+          <h3>✅ Paid → ❌ Canceled (ยกเลิกหลังจ่ายเงิน)</h3>
+          <p class="anno">
+            <strong>เกิดอะไรกับ stock:</strong> คืน stock! เพราะสินค้ายังอยู่
+            แต่ order ถูกยกเลิก → <code>$inc: { quantity: item.quantity }</code>
+          </p>
+
+          <h3>📝 Pending → ❌ Canceled (ยกเลิกก่อนจ่ายเงิน)</h3>
+          <p class="anno">
+            <strong>เกิดอะไรกับ stock:</strong> ไม่ต้องทำอะไรกับ stock! เพราะ
+            status เปลี่ยนจาก Pending → Canceled → query
+            getGlobalUnitsReserved() จะไม่นับ order นี้อีก → stock ถูก "ปลด
+            freeze" โดยอัตโนมัติ
+          </p>
+
+          <h3>💡 ทำไมต้องใช้ MongoDB Transaction?</h3>
+          <p class="anno red">
+            <strong>⚠️ ปัญหา:</strong> ถ้า server crash ระหว่างหัก stock item
+            แรกสำเร็จ แต่ item ที่สองไม่สำเร็จ → stock เสียหาย!<br />
+            <strong>✅ วิธีแก้:</strong> Transaction รับประกันว่า
+            "ทำสำเร็จทั้งหมด หรือไม่ทำเลย" (Atomicity) → ถ้ามี error ระหว่างทาง
+            → abort transaction → ทุกอย่างกลับสู่สถานะเดิม
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 7: Q&A -->
+      <div class="tab-content" id="tab7">
+        <div class="card">
+          <h2>❓ Flashcard Q&A — 15 ข้อสำหรับสอบ/นำเสนอ</h2>
+          <p style="color: var(--text2); margin-bottom: 12px">
+            🖱️ คลิกการ์ดเพื่อพลิกดูคำตอบ
+          </p>
+          <div class="flashcard-container" id="flashcardContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // TAB SWITCHING
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabContents = document.querySelectorAll(".tab-content");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          tabContents.forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // ENDPOINT TOGGLE
+      function toggleEp(id) {
+        const el = document.getElementById(id);
+        el.classList.toggle("open");
+      }
+
+      // FLASHCARD DATA
+      const flashcards = [
+        {
+          q: "🔐 JWT คืออะไร ทำไมเก็บใน httpOnly cookie?",
+          a: '<b>JWT (JSON Web Token)</b> คือ token ที่เข้ารหัสและเซ็นด้วย secret ใช้ยืนยันตัวตน\n\n<b>httpOnly cookie</b> — browser อ่าน/แก้ไขด้วย JavaScript ไม่ได้ → ป้องกัน XSS attack ขโมย token\n\n<b>secure: true</b> ใน production → ส่งผ่าน HTTPS เท่านั้น\n<b>sameSite: "none"</b> ใน production → รองรับ cross-origin (frontend กับ backend คนละ domain)',
+        },
+        {
+          q: "🔒 bcrypt คืออะไร ทำไมต้อง hash password?",
+          a: "<b>bcrypt</b> คือ algorithm เข้ารหัสแบบ one-way (แปลงกลับไม่ได้)\n\nถ้า DB รั่วไหล → hacker เห็นแต่ hash ไม่รู้รหัสผ่านจริง\nsalt rounds=12 → ต่อให้รหัสเหมือนกัน hash ก็ต่างกัน\n\n<b>วิธีใช้:</b> bcrypt.hash(password, 12) ตอน save\nbcrypt.compare(password, hash) ตอน login",
+        },
+        {
+          q: "🗑️ Soft delete คืออะไร ต่างจาก hard delete ยังไง?",
+          a: "<b>Hard delete:</b> ลบ document ออกจาก DB ถาวร → กู้คืนไม่ได้\n<b>Soft delete:</b> ตั้ง isActive=false → ข้อมูลยังอยู่ แต่ไม่โชว์ให้ user เห็น\n\n<b>ข้อดี:</b> กู้คืนได้, ดูประวัติได้, ไม่ทำลาย relation กับ order เก่า\n<b>ในโปรเจคนี้:</b> Product ใช้ soft delete",
+        },
+        {
+          q: "🔗 Middleware คืออะไร ทำไม order สำคัญ?",
+          a: "Middleware คือฟังก์ชันที่ request วิ่งผ่านตามลำดับก่อนถึง route handler\n\n<b>ทำไมต้องเรียง:</b>\n1. helmet ก่อน → ตั้ง security headers\n2. cors ก่อน routes → preflight ต้องผ่าน\n3. json() ก่อน routes → parse body\n4. cookieParser ก่อน auth → auth อ่าน cookie\n5. limiter ก่อน routes → นับ request\n6. errorHandler ท้ายสุด → ดักทุก error",
+        },
+        {
+          q: "💾 MongoDB Transaction คืออะไร ทำไมต้องใช้กับ order?",
+          a: '<b>Transaction</b> รับประกัน Atomicity — "ทำทั้งหมดหรือไม่ทำเลย"\n\n<b>ใช้ตอน updateOrder:</b>\n- Pending→Paid: ต้องหัก stock ทุก item\n- ถ้า item แรกหักได้ แต่ item ที่สองหักไม่ได้ (stock หมด) → ต้อง rollback ทั้งหมด\n- Transaction ป้องกันข้อมูลเสียหายถ้า server crash กลางทาง',
+        },
+        {
+          q: "📦 getGlobalUnitsReserved ทำงานยังไง?",
+          a: '1. Aggregate ทุก Cart → $unwind items → $match productId → $group sum quantity\n2. Aggregate ทุก Order ที่ status="Pending" → ทำแบบเดียวกัน\n3. รวม 2 ค่า → = จำนวนสินค้าที่ถูกจองทั้งระบบ\n4. realAvailableStock = product.quantity - (globalHeld - myCartQty)\n5. ถ้า realAvailableStock >= quantity ที่ขอ → เพิ่มได้',
+        },
+        {
+          q: "⏰ ทำไม Cart มี TTL index?",
+          a: "<b>TTL (Time-To-Live) Index</b> — ลบ cart อัตโนมัติถ้าไม่มี activity เกิน 1 วัน\n\n<b>เหตุผล:</b> ถ้าผู้ใช้เพิ่มของในตะกร้าแล้วไม่ checkout → stock ถูกจองค้าง → คนอื่นซื้อไม่ได้\nTTL index คืน stock โดยอัตโนมัติหลังจาก 1 วัน\n\n<b>expireAfterSeconds: 86400</b> = 24 ชั่วโมง",
+        },
+        {
+          q: "🙈 select:false บน password คืออะไร?",
+          a: '<b>select: false</b> — เวลา query User (find, findById) → password จะ<b>ไม่ถูกส่งกลับ</b>\n\n<b>ข้อยกเว้น:</b> ตอน login เราใช้ <code>.select("+password")</code> เพื่อดึง password มาเปรียบเทียบ\n\n<b>ทำไม:</b> ป้องกัน password หลุดโดยไม่ได้ตั้งใจใน response',
+        },
+        {
+          q: "📊 Aggregate pipeline คืออะไร?",
+          a: "<b>Aggregate</b> คือการส่งข้อมูลผ่าน pipeline หลายขั้นตอน คล้ายการพับกระดาษทีละขั้น\n\n<b>$unwind</b> — แยก array เป็นหลายแถว (cart มี 3 items → ได้ 3 แถว)\n<b>$match</b> — กรอง (เหมือน WHERE)\n<b>$group</b> — รวมกลุ่ม + คำนวณ ($sum, $avg, $count)\n\n<b>ตัวอย่าง:</b> รวม quantity สินค้าเดียวกันจากทุก cart → $unwind → $match → $group",
+        },
+        {
+          q: "🌍 CORS คืออะไร ทำไมต้องตั้งค่า?",
+          a: "<b>CORS (Cross-Origin Resource Sharing)</b> — กลไกความปลอดภัยของ browser\n\nBrowser block request จาก domain นึงไปอีก domain นึง เว้นแต่ server ตอบกลับด้วย header Access-Control-Allow-Origin\n\n<b>ในโปรเจค:</b> ระบุ origin ที่อนุญาต (localhost:5173, Vercel domains) + credentials:true เพื่อส่ง cookie ได้",
+        },
+        {
+          q: "➡️ next(error) ส่งไปไหน?",
+          a: "<b>next(error)</b> — ส่ง error ไปให้ middleware ตัวถัดไป\n\nExpress รู้ว่า middleware ไหนเป็น error handler จากจำนวน parameter (4 ตัว: err,req,res,next)\n\n<b>ในโปรเจค:</b> errorHandler คือ middleware ตัวสุดท้าย → ดักทุก error → format response สวย ๆ → ส่ง JSON กลับ frontend\n\n<b>ข้อดี:</b> ไม่ต้องเขียน try/catch ซ้ำทุก controller",
+        },
+        {
+          q: "🔗 populate() คืออะไร?",
+          a: '<b>populate()</b> — แทนที่ ObjectId ด้วย document จริงจากอีก collection (เหมือน JOIN ใน SQL)\n\n<b>ตัวอย่าง:</b> Cart มี items.productId เป็น ObjectId → <code>.populate("items.productId")</code> → แทนที่ ObjectId ด้วยข้อมูล product จริง (ชื่อ, ราคา, รูป)\n\n<b>ใช้ตอน:</b> getCart, getOrder, getAdminOrders',
+        },
+        {
+          q: "💰 Pending→Paid ทำอะไรกับ stock?",
+          a: "<b>หัก stock จริง!</b> เพราะลูกค้าจ่ายเงินแล้ว สินค้าต้องถูกส่ง\n\n<code>Product.findOneAndUpdate(\n  { _id: item.productId, quantity: { $gte: item.quantity } },\n  { $inc: { quantity: -item.quantity } }\n)</code>\n\n<b>เงื่อนไข:</b> quantity >= item.quantity → ป้องกัน stock ติดลบ\n<b>ใช้ Transaction:</b> ถ้าหักไม่สำเร็จ → rollback ทั้งหมด",
+        },
+        {
+          q: "📂 ทำไม categories ไม่มี auth guard?",
+          a: "<b>Categories เป็นข้อมูลพื้นฐาน</b> ที่ frontend ต้องโหลดตอนเปิดเว็บ (เช่น navbar, filter สินค้า)\n\nถ้าบังคับ auth → frontend โหลด categories ไม่ได้จนกว่า user จะ login → UX แย่\n\n<b>แต่:</b> ถ้าต้องการป้องกัน → เพิ่ม authUser+adminOnly ใน route ได้ง่าย ๆ เพราะ middleware ออกแบบมาให้ reuse ได้",
+        },
+        {
+          q: "🍪 sameSite cookie ต่าง env ต่างกันยังไง?",
+          a: '<b>Development (localhost):</b> sameSite:"lax" — cookie ส่งได้ใน same-site request + top-level navigation\n\n<b>Production (Vercel):</b> sameSite:"none" + secure:true — cookie ส่งข้าม domain ได้ (frontend.vercel.app → backend.vercel.app) แต่ต้องใช้ HTTPS เท่านั้น\n\n<b>ทำไม:</b> Dev กับ Prod อยู่คนละ domain → ต้องปรับให้ cookie ทำงานได้ทั้ง 2 environment',
+        },
+      ];
+
+      // RENDER FLASHCARDS
+      const container = document.getElementById("flashcardContainer");
+      flashcards.forEach((card, i) => {
+        const div = document.createElement("div");
+        div.className = "flashcard";
+        div.innerHTML = `
+        <div class="flashcard-inner">
+        <div class="flashcard-front"><span style="font-size:1.1rem;">${i + 1}. ${card.q}</span></div>
+        <div class="flashcard-back"><strong>💡 คำตอบ:</strong><br>${card.a.replace(/\n/g, "<br>")}</div>
+        </div>`;
+        div.addEventListener("click", () => div.classList.toggle("flipped"));
+        container.appendChild(div);
+      });
+    </script>
+  </body>
+</html>
