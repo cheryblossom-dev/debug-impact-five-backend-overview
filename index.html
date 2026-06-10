@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group 5 – E-Commerce Backend | Sprint 3 Docs</title>
+    <style>
+      :root {
+        --bg: #f8f9fb;
+        --surface: #ffffff;
+        --surface2: #f1f3f6;
+        --surface3: #e8ebf0;
+        --text: #1a1d28;
+        --text2: #4a4f5e;
+        --text3: #7b8094;
+        --border: #dde1e8;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+        --green: #1a8a4a;
+        --green-bg: #e6f4ec;
+        --blue: #1a6fcf;
+        --blue-bg: #e6f0fa;
+        --amber: #b8600c;
+        --amber-bg: #fef3e6;
+        --red: #c9302c;
+        --red-bg: #fce8e7;
+        --purple: #7c3aed;
+        --purple-bg: #f3eeff;
+        --cyan: #0d7c7c;
+        --cyan-bg: #e6f7f7;
+        --primary: #2563eb;
+        --primary-light: #eef3ff;
+        --radius: 10px;
+        --radius-sm: 6px;
+        --radius-lg: 14px;
+        --font-mono:
+          "SF Mono", "Fira Code", "JetBrains Mono", "Consolas", "Monaco",
+          "Courier New", monospace;
+        --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1117;
+          --surface: #1a1d28;
+          --surface2: #222533;
+          --surface3: #2a2e3c;
+          --text: #e4e6ed;
+          --text2: #a8adb9;
+          --text3: #6e7383;
+          --border: #2e3242;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.2);
+          --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
+          --green: #4ade80;
+          --green-bg: rgba(74, 222, 128, 0.1);
+          --blue: #60a5fa;
+          --blue-bg: rgba(96, 165, 250, 0.1);
+          --amber: #fbbf24;
+          --amber-bg: rgba(251, 191, 36, 0.1);
+          --red: #f87171;
+          --red-bg: rgba(248, 113, 113, 0.1);
+          --purple: #c084fc;
+          --purple-bg: rgba(192, 132, 252, 0.1);
+          --cyan: #22d3ee;
+          --cyan-bg: rgba(34, 211, 238, 0.1);
+          --primary: #6c8cff;
+          --primary-light: rgba(108, 140, 255, 0.1);
+        }
+      }
+      [data-theme="light"] {
+        --bg: #f8f9fb;
+        --surface: #ffffff;
+        --surface2: #f1f3f6;
+        --surface3: #e8ebf0;
+        --text: #1a1d28;
+        --text2: #4a4f5e;
+        --text3: #7b8094;
+        --border: #dde1e8;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.08);
+        --green: #1a8a4a;
+        --green-bg: #e6f4ec;
+        --blue: #1a6fcf;
+        --blue-bg: #e6f0fa;
+        --amber: #b8600c;
+        --amber-bg: #fef3e6;
+        --red: #c9302c;
+        --red-bg: #fce8e7;
+        --purple: #7c3aed;
+        --purple-bg: #f3eeff;
+        --cyan: #0d7c7c;
+        --cyan-bg: #e6f7f7;
+        --primary: #2563eb;
+        --primary-light: #eef3ff;
+      }
+      [data-theme="dark"] {
+        --bg: #0f1117;
+        --surface: #1a1d28;
+        --surface2: #222533;
+        --surface3: #2a2e3c;
+        --text: #e4e6ed;
+        --text2: #a8adb9;
+        --text3: #6e7383;
+        --border: #2e3242;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.2);
+        --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.35);
+        --green: #4ade80;
+        --green-bg: rgba(74, 222, 128, 0.1);
+        --blue: #60a5fa;
+        --blue-bg: rgba(96, 165, 250, 0.1);
+        --amber: #fbbf24;
+        --amber-bg: rgba(251, 191, 36, 0.1);
+        --red: #f87171;
+        --red-bg: rgba(248, 113, 113, 0.1);
+        --purple: #c084fc;
+        --purple-bg: rgba(192, 132, 252, 0.1);
+        --cyan: #22d3ee;
+        --cyan-bg: rgba(34, 211, 238, 0.1);
+        --primary: #6c8cff;
+        --primary-light: rgba(108, 140, 255, 0.1);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        transition:
+          background var(--transition),
+          color var(--transition);
+        min-height: 100vh;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--surface3);
+        border-radius: 3px;
+      }
+
+      /* ── Header ─────────────────────── */
+      .header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow);
+        transition:
+          background var(--transition),
+          border var(--transition);
+      }
+      .header-brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+        color: var(--text);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .header-brand .dot-live {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: pulse-dot 2s infinite;
+      }
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+        }
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .theme-btn {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 7px 15px;
+        cursor: pointer;
+        font-size: 0.82rem;
+        color: var(--text2);
+        font-weight: 500;
+        transition: all var(--transition);
+        white-space: nowrap;
+        font-family: var(--font-sans);
+      }
+      .theme-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background: var(--primary-light);
+      }
+
+      /* ── Tab Nav ────────────────────── */
+      .tab-nav {
+        display: flex;
+        gap: 0;
+        border-bottom: 2px solid var(--border);
+        padding: 0 24px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        background: var(--surface);
+        position: sticky;
+        top: 60px;
+        z-index: 99;
+        transition:
+          background var(--transition),
+          border var(--transition);
+        scrollbar-width: none;
+      }
+      .tab-nav::-webkit-scrollbar {
+        display: none;
+      }
+      .tab-btn {
+        flex-shrink: 0;
+        padding: 13px 18px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text3);
+        border-bottom: 2px solid transparent;
+        margin-bottom: -2px;
+        transition: all var(--transition);
+        font-family: var(--font-sans);
+        white-space: nowrap;
+        letter-spacing: -0.01em;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+      }
+      .tab-btn.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+      }
+
+      /* ── Main Content ──────────────── */
+      .main {
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 28px 20px 60px;
+      }
+      .tab-panel {
+        display: none;
+        animation: fadeSlide 0.35s ease;
+      }
+      .tab-panel.active {
+        display: block;
+      }
+      @keyframes fadeSlide {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Cards ──────────────────────── */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 24px 26px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+        transition: all var(--transition);
+      }
+      .card h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+      .card h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text2);
+        margin-bottom: 8px;
+      }
+      .card p,
+      .card li {
+        color: var(--text2);
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+
+      /* ── Tech Stack Grid ───────────── */
+      .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .tech-item {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: var(--text);
+        transition: all var(--transition);
+        cursor: default;
+      }
+      .tech-item:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-lg);
+      }
+      .tech-item .tech-icon {
+        font-size: 1.6rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .tech-item .tech-label {
+        font-size: 0.72rem;
+        color: var(--text3);
+        font-weight: 400;
+      }
+
+      /* ── Stat Row ──────────────────── */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .stat-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .stat-box .val {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: -0.02em;
+      }
+      .stat-box .lbl {
+        font-size: 0.72rem;
+        color: var(--text3);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      /* ── Badges ────────────────────── */
+      .badge {
+        display: inline-block;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        padding: 3px 9px;
+        border-radius: 99px;
+        line-height: 1.4;
+      }
+      .badge-get {
+        background: var(--green-bg);
+        color: var(--green);
+      }
+      .badge-post {
+        background: var(--blue-bg);
+        color: var(--blue);
+      }
+      .badge-put {
+        background: var(--amber-bg);
+        color: var(--amber);
+      }
+      .badge-patch {
+        background: var(--purple-bg);
+        color: var(--purple);
+      }
+      .badge-delete {
+        background: var(--red-bg);
+        color: var(--red);
+      }
+      .badge-auth-user {
+        background: var(--green-bg);
+        color: var(--green);
+        font-size: 0.64rem;
+      }
+      .badge-auth-admin {
+        background: var(--red-bg);
+        color: var(--red);
+        font-size: 0.64rem;
+      }
+      .badge-auth-public {
+        background: var(--surface3);
+        color: var(--text3);
+        font-size: 0.64rem;
+      }
+
+      /* ── Table ─────────────────────── */
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border);
+        margin-top: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+        min-width: 680px;
+      }
+      table thead {
+        background: var(--surface2);
+      }
+      table th {
+        text-align: left;
+        padding: 11px 14px;
+        font-weight: 600;
+        color: var(--text3);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+      }
+      table td {
+        padding: 10px 14px;
+        border-top: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      table tbody tr {
+        transition: background var(--transition);
+        cursor: pointer;
+      }
+      table tbody tr:hover {
+        background: var(--surface2);
+      }
+      table tbody tr.expanded {
+        background: var(--primary-light);
+      }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--primary);
+        font-weight: 500;
+      }
+      .expand-row {
+        display: none;
+      }
+      .expand-row.show {
+        display: table-row;
+      }
+      .expand-row td {
+        background: var(--surface2);
+        padding: 16px 20px;
+        border-top: 1px dashed var(--border);
+      }
+      .code-mini {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 12px 15px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        line-height: 1.55;
+        overflow-x: auto;
+        white-space: pre;
+        color: var(--text2);
+      }
+
+      /* ── Filter Pills ──────────────── */
+      .filter-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .filter-pill {
+        padding: 6px 14px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        cursor: pointer;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--text2);
+        transition: all var(--transition);
+        font-family: var(--font-sans);
+      }
+      .filter-pill:hover,
+      .filter-pill.active {
+        background: var(--primary-light);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      /* ── Flow Diagram ──────────────── */
+      .flow-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 16px 0;
+      }
+      .flow-node {
+        background: var(--surface2);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 16px 18px;
+        text-align: center;
+        min-width: 100px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        color: var(--text);
+        transition: all var(--transition);
+      }
+      .flow-node.pending {
+        border-color: #fbbf24;
+        background: var(--amber-bg);
+      }
+      .flow-node.paid {
+        border-color: #4ade80;
+        background: var(--green-bg);
+      }
+      .flow-node.canceled {
+        border-color: #f87171;
+        background: var(--red-bg);
+      }
+      .flow-node .sub {
+        font-size: 0.7rem;
+        color: var(--text3);
+        font-weight: 400;
+        margin-top: 2px;
+      }
+      .flow-arrow {
+        font-size: 1.5rem;
+        color: var(--text3);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .flow-arrow.blocked {
+        color: #f87171;
+        text-decoration: line-through;
+        position: relative;
+      }
+
+      /* ── File Tree ─────────────────── */
+      .file-tree {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 1.9;
+        color: var(--text2);
+      }
+      .file-tree .folder {
+        color: var(--primary);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .file-tree .file {
+        cursor: pointer;
+        color: var(--text2);
+        transition: color var(--transition);
+        padding: 1px 4px;
+        border-radius: 3px;
+      }
+      .file-tree .file:hover {
+        color: var(--primary);
+        background: var(--primary-light);
+      }
+      .file-tree .indent {
+        margin-left: 20px;
+      }
+      .file-tree .indent2 {
+        margin-left: 40px;
+      }
+      .file-tree .indent3 {
+        margin-left: 60px;
+      }
+      .file-tree .comment {
+        color: var(--text3);
+        font-style: italic;
+        font-size: 0.75rem;
+        margin-left: 8px;
+      }
+      .file-desc-panel {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        margin-top: 10px;
+        font-size: 0.85rem;
+        color: var(--text2);
+        transition: all var(--transition);
+        min-height: 40px;
+      }
+      .file-desc-panel .fname {
+        font-weight: 700;
+        color: var(--primary);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+      }
+      .file-desc-panel .fdesc {
+        margin-top: 4px;
+      }
+
+      /* ── Step List ─────────────────── */
+      .step-list {
+        list-style: none;
+        counter-reset: step;
+        padding: 0;
+      }
+      .step-list li {
+        counter-increment: step;
+        padding: 14px 14px 14px 50px;
+        position: relative;
+        border-left: 2px solid var(--border);
+        margin-left: 16px;
+        color: var(--text2);
+        font-size: 0.88rem;
+        transition: all var(--transition);
+      }
+      .step-list li::before {
+        content: counter(step);
+        position: absolute;
+        left: -18px;
+        top: 10px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--primary-light);
+        border: 2px solid var(--primary);
+        color: var(--primary);
+        font-weight: 700;
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--transition);
+      }
+      .step-list li:hover {
+        border-left-color: var(--primary);
+      }
+
+      /* ── Responsive ────────────────── */
+      @media (max-width: 768px) {
+        .header {
+          padding: 12px 16px;
+        }
+        .header-brand {
+          font-size: 1rem;
+        }
+        .tab-nav {
+          padding: 0 10px;
+          top: 52px;
+        }
+        .tab-btn {
+          padding: 10px 13px;
+          font-size: 0.78rem;
+        }
+        .main {
+          padding: 18px 10px 40px;
+        }
+        .card {
+          padding: 16px 14px;
+        }
+        .flow-wrap {
+          flex-direction: column;
+          gap: 8px;
+        }
+        .flow-arrow {
+          transform: rotate(90deg);
+        }
+        .tech-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        table {
+          font-size: 0.74rem;
+          min-width: 580px;
+        }
+        table th,
+        table td {
+          padding: 8px 10px;
+        }
+        .file-tree {
+          font-size: 0.72rem;
+        }
+        .file-tree .indent {
+          margin-left: 12px;
+        }
+        .file-tree .indent2 {
+          margin-left: 24px;
+        }
+        .file-tree .indent3 {
+          margin-left: 36px;
+        }
+      }
+      @media (max-width: 420px) {
+        .tech-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+        }
+        .tech-item {
+          padding: 10px 8px;
+          font-size: 0.72rem;
+        }
+        .stat-row {
+          grid-template-columns: 1fr 1fr;
+        }
+        .header-actions {
+          gap: 6px;
+        }
+        .theme-btn {
+          padding: 5px 10px;
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body data-theme>
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="header">
+      <div class="header-brand">
+        <span class="dot-live"></span> Group 5 · E-Commerce Backend · Sprint 3
+      </div>
+      <div class="header-actions">
+        <button class="theme-btn" id="themeToggle" title="สลับโหมดสว่าง/มืด">
+          🌓 สลับโหมด
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════ TAB NAV ═══════════ -->
+    <nav class="tab-nav" id="tabNav">
+      <button class="tab-btn active" data-tab="overview">📊 ภาพรวม</button>
+      <button class="tab-btn" data-tab="api">🔌 API Endpoints</button>
+      <button class="tab-btn" data-tab="stock">🔒 ระบบ Stock</button>
+      <button class="tab-btn" data-tab="auth">🔐 Auth Flow</button>
+      <button class="tab-btn" data-tab="error">⚠️ Error Handling</button>
+      <button class="tab-btn" data-tab="files">📁 โครงสร้างไฟล์</button>
+    </nav>
+
+    <!-- ═══════════ MAIN ═══════════ -->
+    <main class="main" id="mainContent">
+      <!-- ── TAB: Overview ──────────────── -->
+      <section class="tab-panel active" id="panel-overview">
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="val">6</div>
+            <div class="lbl">Resource Modules</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">30+</div>
+            <div class="lbl">API Endpoints</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">3</div>
+            <div class="lbl">User Roles</div>
+          </div>
+          <div class="stat-box">
+            <div class="val">100%</div>
+            <div class="lbl">Stock Reservation</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🛠️ Tech Stack</h3>
+          <div class="tech-grid">
+            <div class="tech-item">
+              <span class="tech-icon">🟢</span>Node.js<span class="tech-label"
+                >ES Modules</span
+              >
+            </div>
+            <div class="tech-item">
+              <span class="tech-icon">⚡</span>Express 5<span class="tech-label"
+                >Framework</span
+              >
+            </div>
+            <div class="tech-item">
+              <span class="tech-icon">🍃</span>MongoDB<span class="tech-label"
+                >Database</span
+              >
+            </div>
+            <div class="tech-item">
+              <span class="tech-icon">🔐</span>JWT + bcrypt<span
+                class="tech-label"
+                >Auth</span
+              >
+            </div>
+            <div class="tech-item">
+              <span class="tech-icon">🛡️</span>Helmet + CORS<span
+                class="tech-label"
+                >Security</span
+              >
+            </div>
+            <div class="tech-item">
+              <span class="tech-icon">⏱️</span>Rate Limiter<span
+                class="tech-label"
+                >500 req/15 min</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>📁 โครงสร้างไฟล์ (ภาพรวม)</h3>
+          <div class="file-tree">
+            <div>
+              <span class="folder">📦 group5-ecommerce-backend-sprint3/</span>
+            </div>
+            <div class="indent">
+              <span class="file" title="MONGODB_URI, JWT_SECRET, PORT, NODE_ENV"
+                >📄 .env</span
+              >
+              <span class="comment">— ตัวแปรสภาพแวดล้อม</span>
+            </div>
+            <div class="indent">
+              <span class="file" title="Project dependencies & scripts"
+                >📄 package.json</span
+              >
+            </div>
+            <div class="indent">
+              <span class="file" title="Seed 10 users พร้อม address สำหรับทดสอบ"
+                >📄 seed-users-mockdata.js</span
+              >
+            </div>
+            <div class="indent"><span class="folder">📂 src/</span></div>
+            <div class="indent2">
+              <span class="file" title="Entry point ของแอปพลิเคชัน"
+                >📄 server.js</span
+              >
+              <span class="comment">— Entry point</span>
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 config/</span>
+              <span class="comment">— cors.config.js, mongoDB.js</span>
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 middleware/</span>
+              <span class="comment"
+                >— authUser.js, error.middleware.js, rateLimiter.js</span
+              >
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 routes/</span>
+              <span class="comment">— index.js + 6 route files</span>
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 modules/</span>
+              <span class="comment"
+                >— user, products, categories, carts, order, admin</span
+              >
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 utils/</span>
+              <span class="comment">— stock.utils.js</span>
+            </div>
+            <div class="indent2">
+              <span class="folder">📂 testHTTP/</span>
+              <span class="comment">— REST client test files (.rest)</span>
+            </div>
+          </div>
+          <p style="margin-top: 12px; font-size: 0.78rem; color: var(--text3)">
+            💡 เลื่อนเมาส์ไปที่ไฟล์เพื่อดูคำอธิบาย หรือไปที่แท็บ
+            <strong>โครงสร้างไฟล์</strong> เพื่อดูแบบโต้ตอบ
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🚀 วิธี Run</h3>
+          <div class="code-mini">
+            <span style="color: var(--text3)"># Dev mode (hot reload)</span>
+            npm run dev
+
+            <span style="color: var(--text3)"># Production</span>
+            npm start
+
+            <span style="color: var(--text3)"># Seed 10 users ทดสอบ</span>
+            npm run userseed
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: API Endpoints ─────────── -->
+      <section class="tab-panel" id="panel-api">
+        <div class="filter-row" id="apiFilterRow">
+          <button class="filter-pill active" data-module="all">ทั้งหมด</button>
+          <button class="filter-pill" data-module="users">👤 Users</button>
+          <button class="filter-pill" data-module="products">
+            📦 Products
+          </button>
+          <button class="filter-pill" data-module="categories">
+            🏷️ Categories
+          </button>
+          <button class="filter-pill" data-module="carts">🛒 Carts</button>
+          <button class="filter-pill" data-module="orders">📋 Orders</button>
+          <button class="filter-pill" data-module="admin">🛡️ Admin</button>
+        </div>
+
+        <div class="table-wrap">
+          <table id="apiTable">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Path</th>
+                <th>Auth</th>
+                <th>Module</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="apiTableBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text3); margin-top: 8px">
+          💡 คลิกที่แถวเพื่อดูตัวอย่าง Request/Response JSON
+        </p>
+      </section>
+
+      <!-- ── TAB: Stock System ──────────── -->
+      <section class="tab-panel" id="panel-stock">
+        <div class="card">
+          <h3>🧮 getGlobalUnitsReserved() — หลักการคำนวณ</h3>
+          <p>
+            ฟังก์ชันใน
+            <code class="mono">utils/stock.utils.js</code>
+            คำนวณจำนวนสินค้าที่ถูกจองทั่วทั้งระบบ:
+          </p>
+          <div class="code-mini" style="margin-top: 10px">
+            <strong>getGlobalUnitsReserved</strong>(productId) =
+            <strong>sum</strong> ของ quantity จาก: 1. ทุก <em>Cart</em> ที่มี
+            productId นี้ 2. ทุก <em>Order</em> ที่ status =
+            <strong>"Pending"</strong> มี productId นี้
+
+            <strong>realAvailableStock</strong> = product.quantity −
+            (globalUnitsHeld − currentUserQuantityInCart)
+          </div>
+          <div class="flow-wrap" style="margin-top: 16px">
+            <div
+              class="flow-node"
+              style="border-color: var(--cyan); background: var(--cyan-bg)"
+            >
+              🛒 ทุก Cart<br /><span class="sub">quantity รวม</span>
+            </div>
+            <span class="flow-arrow">+</span>
+            <div class="flow-node pending">
+              📋 Order Pending<br /><span class="sub">quantity รวม</span>
+            </div>
+            <span class="flow-arrow">=</span>
+            <div
+              class="flow-node"
+              style="
+                border-color: var(--primary);
+                background: var(--primary-light);
+              "
+            >
+              🔒 globalUnitsHeld<br /><span class="sub"
+                >สต็อกที่ถูกจองทั้งหมด</span
+              >
+            </div>
+          </div>
+          <p style="margin-top: 12px; font-size: 0.82rem; color: var(--text3)">
+            ✅ ใช้ใน <strong>addToCart</strong>,
+            <strong>updateCartQuantity</strong>, <strong>editCartItem</strong>,
+            <strong>createOrder</strong> —
+            ทุกจุดที่มีการเพิ่มจำนวนสินค้าจะตรวจสอบ stock จริงก่อนเสมอ
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>🔄 Order Status Workflow</h3>
+          <div class="flow-wrap">
+            <div class="flow-node pending">
+              🟡 Pending
+              <div class="sub">จองสินค้าไว้</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node paid">
+              🟢 Paid
+              <div class="sub">ตัดสต็อกจริง</div>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node canceled">
+              🔴 Canceled
+              <div class="sub">คืนสต็อก</div>
+            </div>
+          </div>
+          <div class="flow-wrap" style="margin-top: 4px">
+            <div class="flow-node pending">🟡 Pending</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node canceled">
+              🔴 Canceled
+              <div class="sub">ไม่เปลี่ยนสต็อก</div>
+            </div>
+            <span class="flow-arrow blocked">↛</span>
+            <div class="flow-node" style="opacity: 0.5; border-style: dashed">
+              🟡 Pending
+              <div class="sub" style="color: #f87171">⛔ Blocked</div>
+            </div>
+          </div>
+          <div class="table-wrap" style="margin-top: 16px">
+            <table>
+              <thead>
+                <tr>
+                  <th>Transition</th>
+                  <th>Stock Effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">Pending → Paid</td>
+                  <td>
+                    <code>Product.quantity -= orderItem.quantity</code>
+                    (ลดสต็อกจริง)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono">Paid → Canceled</td>
+                  <td>
+                    <code>Product.quantity += orderItem.quantity</code>
+                    (คืนสต็อก)
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono">Pending → Canceled</td>
+                  <td>ไม่มี effect — สต็อกถูกปลดล็อคอัตโนมัติ</td>
+                </tr>
+                <tr>
+                  <td class="mono">Paid / Canceled → Pending</td>
+                  <td style="color: #f87171">
+                    🚫 <strong>Blocked</strong> — ไม่อนุญาตให้ย้อนกลับ
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: Auth Flow ─────────────── -->
+      <section class="tab-panel" id="panel-auth">
+        <div class="card">
+          <h3>🔐 Authentication Flow — ทีละขั้นตอน</h3>
+          <ol class="step-list">
+            <li>
+              <strong>Login:</strong> ตรวจสอบ email + password → สร้าง JWT
+              <code class="mono">{ userId, role }</code> → เก็บใน httpOnly
+              cookie ชื่อ <code class="mono">accessToken</code> (อายุ 1 ชั่วโมง)
+            </li>
+            <li>
+              <strong>Middleware <code>authUser</code>:</strong> อ่าน cookie →
+              verify JWT → ใส่
+              <code class="mono">req.user = { userId, role }</code>
+            </li>
+            <li>
+              <strong>Middleware <code>adminOnly</code>:</strong> เช็ค
+              <code class="mono">req.user.role === "admin"</code> → ถ้าไม่ใช่
+              return 403
+            </li>
+            <li>
+              <strong>Logout:</strong> Clear cookie
+              <code class="mono">accessToken</code> ออกจากเบราว์เซอร์
+            </li>
+            <li>
+              <strong>Production:</strong> ใช้
+              <code class="mono">sameSite: "none"</code> +
+              <code class="mono">secure: true</code> สำหรับ deploy บน Vercel
+            </li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>📝 ตัวอย่าง Middleware Code</h3>
+          <p
+            style="font-size: 0.82rem; color: var(--text3); margin-bottom: 8px"
+          >
+            จาก <code class="mono">src/middleware/authUser.js</code>:
+          </p>
+          <div class="code-mini">
+            <span style="color: var(--purple)">export const</span>
+            <span style="color: var(--blue)">authUser</span> =
+            <span style="color: var(--purple)">async</span> (req, res, next) =>
+            { <span style="color: var(--purple)">const</span> token =
+            req.cookies.accessToken;
+            <span style="color: var(--purple)">const</span> decodedToken =
+            jwt.verify(token, process.env.JWT_SECRET); req.user = { userId:
+            decodedToken.userId, role: decodedToken.role };
+            <span style="color: var(--purple)">next</span>(); };
+
+            <span style="color: var(--purple)">export const</span>
+            <span style="color: var(--blue)">adminOnly</span> = (req, res, next)
+            => { <span style="color: var(--purple)">if</span> (req.user?.role
+            !== <span style="color: var(--green)">"admin"</span>)
+            <span style="color: var(--purple)">return</span> res.status(<span
+              style="color: var(--amber)"
+              >403</span
+            >).json({ ... }); <span style="color: var(--purple)">next</span>();
+            };
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: Error Handling ────────── -->
+      <section class="tab-panel" id="panel-error">
+        <div class="card">
+          <h3>
+            ⚠️ Error Handler กลาง (<code class="mono">error.middleware.js</code
+            >)
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Error Type</th>
+                  <th>Status Code</th>
+                  <th>คำอธิบาย</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">CastError</td>
+                  <td><span class="badge badge-delete">400</span></td>
+                  <td>Invalid ID format — เช่น ObjectId ไม่ถูกต้อง</td>
+                </tr>
+                <tr>
+                  <td class="mono">ValidationError</td>
+                  <td><span class="badge badge-delete">400</span></td>
+                  <td>
+                    Field validation fail — ข้อมูลไม่ผ่าน schema validation
+                  </td>
+                </tr>
+                <tr>
+                  <td class="mono">Duplicate key (11000)</td>
+                  <td><span class="badge badge-delete">400</span></td>
+                  <td>email ซ้ำ หรือ unique field ซ้ำ</td>
+                </tr>
+                <tr>
+                  <td class="mono">Other / Unknown</td>
+                  <td><span class="badge badge-delete">500</span></td>
+                  <td>Internal Server Error — ข้อผิดพลาดที่ไม่คาดคิด</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📋 รูปแบบ Response Error (JSON)</h3>
+          <div class="code-mini">
+            {
+            <span style="color: var(--green)">"success"</span>:
+            <span style="color: var(--red)">false</span>,
+            <span style="color: var(--green)">"error"</span>: {
+            <span style="color: var(--green)">"status"</span>:
+            <span style="color: var(--amber)">400</span>,
+            <span style="color: var(--green)">"message"</span>:
+            <span style="color: var(--green)">"Email นี้มีอยู่ในระบบแล้ว"</span
+            >, <span style="color: var(--green)">"path"</span>:
+            <span style="color: var(--green)">"/api/users"</span>,
+            <span style="color: var(--green)">"method"</span>:
+            <span style="color: var(--green)">"POST"</span>,
+            <span style="color: var(--green)">"timestamp"</span>:
+            <span style="color: var(--green)">"2026-06-10T14:30:00.000Z"</span>
+            } }
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TAB: File Structure ────────── -->
+      <section class="tab-panel" id="panel-files">
+        <div class="card" style="display: flex; flex-wrap: wrap; gap: 20px">
+          <div style="flex: 1; min-width: 280px" id="fileTreeContainer">
+            <h3>📁 โครงสร้างไฟล์แบบโต้ตอบ</h3>
+            <p
+              style="
+                font-size: 0.78rem;
+                color: var(--text3);
+                margin-bottom: 10px;
+              "
+            >
+              คลิกที่ไฟล์เพื่อดูคำอธิบาย
+            </p>
+            <div class="file-tree" id="interactiveFileTree"></div>
+          </div>
+          <div style="flex: 1; min-width: 260px">
+            <h3>📝 รายละเอียดไฟล์</h3>
+            <div class="file-desc-panel" id="fileDescPanel">
+              <span style="color: var(--text3)"
+                >👈 คลิกที่ไฟล์ในต้นไม้ด้านซ้ายเพื่อดูคำอธิบาย</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        // ── Theme Toggle ──────────────────
+        const html = document.documentElement;
+        const themeToggle = document.getElementById("themeToggle");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+        function getCurrentTheme() {
+          if (html.hasAttribute("data-theme"))
+            return html.getAttribute("data-theme");
+          return prefersDark.matches ? "dark" : "light";
+        }
+
+        function applyTheme(theme) {
+          html.setAttribute("data-theme", theme);
+          try {
+            localStorage.setItem("docs-theme", theme);
+          } catch (e) {}
+        }
+
+        const saved = (function () {
+          try {
+            return localStorage.getItem("docs-theme");
+          } catch (e) {
+            return null;
+          }
+        })();
+        if (saved === "light" || saved === "dark") {
+          applyTheme(saved);
+        } else {
+          html.removeAttribute("data-theme");
+        }
+
+        themeToggle.addEventListener("click", () => {
+          const cur = getCurrentTheme();
+          applyTheme(cur === "dark" ? "light" : "dark");
+        });
+
+        prefersDark.addEventListener("change", () => {
+          if (!saved) html.removeAttribute("data-theme");
+        });
+
+        // ── Tab Switching ─────────────────
+        const tabBtns = document.querySelectorAll(".tab-btn");
+        const tabPanels = document.querySelectorAll(".tab-panel");
+
+        tabBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = btn.getAttribute("data-tab");
+            tabBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            tabPanels.forEach((p) => p.classList.remove("active"));
+            const panel = document.getElementById("panel-" + target);
+            if (panel) panel.classList.add("active");
+            // Scroll tab into view on mobile
+            btn.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+              inline: "center",
+            });
+          });
+        });
+
+        // ── API Table Data ────────────────
+        const apiData = [
+          {
+            method: "POST",
+            path: "/api/users/login",
+            auth: "public",
+            module: "users",
+            desc: "Login สร้าง JWT cookie (อายุ 1 ชม.)",
+            example:
+              'Request:\n{ "email": "user@example.com", "password": "123456" }\n\nResponse:\n{ "success": true, "message": "เข้าสู่ระบบสำเร็จ" }',
+          },
+          {
+            method: "POST",
+            path: "/api/users/logout",
+            auth: "public",
+            module: "users",
+            desc: "ลบ cookie ออกจากเบราว์เซอร์",
+            example:
+              'Response:\n{ "success": true, "message": "ออกจากระบบสำเร็จ" }',
+          },
+          {
+            method: "POST",
+            path: "/api/users",
+            auth: "public",
+            module: "users",
+            desc: "สมัครสมาชิกใหม่",
+            example:
+              'Request:\n{ "username": "test", "email": "test@example.com", "password": "123456", "tel": "0812345678" }\n\nResponse:\n{ "success": true, "data": { ...user } }',
+          },
+          {
+            method: "GET",
+            path: "/api/users/profile",
+            auth: "user",
+            module: "users",
+            desc: "ตรวจสอบ token / get profile",
+            example:
+              'Response:\n{ "success": true, "data": { "username": "...", "email": "...", "role": "user" } }',
+          },
+          {
+            method: "PUT",
+            path: "/api/users/me",
+            auth: "user",
+            module: "users",
+            desc: "แก้ไข username, tel",
+            example: 'Request:\n{ "username": "newName", "tel": "0899999999" }',
+          },
+          {
+            method: "PUT",
+            path: "/api/users/me/password",
+            auth: "user",
+            module: "users",
+            desc: "เปลี่ยนรหัสผ่าน (ต้องส่ง currentPassword)",
+            example:
+              'Request:\n{ "currentPassword": "old", "newPassword": "new123" }',
+          },
+          {
+            method: "GET",
+            path: "/api/users/me/addresses",
+            auth: "user",
+            module: "users",
+            desc: "ดูที่อยู่ทั้งหมด",
+            example:
+              'Response:\n{ "success": true, "data": [ { "address": "...", "city": "..." } ] }',
+          },
+          {
+            method: "POST",
+            path: "/api/users/me/addresses",
+            auth: "user",
+            module: "users",
+            desc: "เพิ่มที่อยู่ใหม่",
+            example:
+              'Request:\n{ "address": "123 ถนนสุขุมวิท", "city": "กรุงเทพฯ", "postcode": "10110" }',
+          },
+          {
+            method: "PUT",
+            path: "/api/users/me/addresses/:addressId",
+            auth: "user",
+            module: "users",
+            desc: "แก้ไขที่อยู่",
+            example:
+              'Request:\n{ "address": "456 ถนนใหม่", "city": "เชียงใหม่" }',
+          },
+          {
+            method: "DELETE",
+            path: "/api/users/me/addresses/:addressId",
+            auth: "user",
+            module: "users",
+            desc: "ลบที่อยู่",
+            example:
+              'Response:\n{ "success": true, "message": "ลบที่อยู่สำเร็จ" }',
+          },
+          {
+            method: "GET",
+            path: "/api/users",
+            auth: "admin",
+            module: "users",
+            desc: "ดู users ทั้งหมด",
+            example: 'Response:\n{ "success": true, "data": [ ...allUsers ] }',
+          },
+          {
+            method: "GET",
+            path: "/api/users/:id",
+            auth: "admin",
+            module: "users",
+            desc: "ดู user โดย id",
+            example: 'Response:\n{ "success": true, "data": { ...user } }',
+          },
+          {
+            method: "PUT",
+            path: "/api/users/:id",
+            auth: "admin",
+            module: "users",
+            desc: "แก้ไข user (admin)",
+            example: 'Request:\n{ "role": "admin", "username": "..." }',
+          },
+          {
+            method: "DELETE",
+            path: "/api/users/:id",
+            auth: "admin",
+            module: "users",
+            desc: "ลบ user",
+            example: 'Response:\n{ "success": true }',
+          },
+
+          {
+            method: "GET",
+            path: "/api/products",
+            auth: "public",
+            module: "products",
+            desc: "ดูสินค้าทั้งหมด (filter, sort, paginate)",
+            example:
+              'Query: ?productname=ข้าว&categoryId=xxx&sort=price_asc&page=1&limit=8\n\nResponse:\n{ "success":true, "data":[...], "pagination":{ "page":1, "totalPages":5 } }',
+          },
+          {
+            method: "GET",
+            path: "/api/products/:id",
+            auth: "public",
+            module: "products",
+            desc: "ดูสินค้าเดี่ยว",
+            example:
+              'Response:\n{ "success": true, "data": { "name":"...", "price":100, "quantity":50 } }',
+          },
+          {
+            method: "POST",
+            path: "/api/products",
+            auth: "admin",
+            module: "products",
+            desc: "เพิ่มสินค้า",
+            example:
+              'Request:\n{ "name":"สินค้าใหม่", "price":199, "categoryId":"...", "quantity":100 }',
+          },
+          {
+            method: "PUT",
+            path: "/api/products/:id",
+            auth: "admin",
+            module: "products",
+            desc: "แก้ไขสินค้า",
+            example: 'Request:\n{ "price": 250, "quantity": 80 }',
+          },
+          {
+            method: "DELETE",
+            path: "/api/products/:id",
+            auth: "admin",
+            module: "products",
+            desc: "Soft delete (isActive=false)",
+            example:
+              'Response:\n{ "success": true, "message": "สินค้าถูกลบ (soft delete)" }',
+          },
+
+          {
+            method: "GET",
+            path: "/api/categories",
+            auth: "public",
+            module: "categories",
+            desc: "ดูหมวดหมู่ทั้งหมด",
+            example:
+              'Response:\n{ "success": true, "data": [ { "categoryname":"อาหาร" } ] }',
+          },
+          {
+            method: "GET",
+            path: "/api/categories/:id",
+            auth: "public",
+            module: "categories",
+            desc: "ดูหมวดหมู่เดี่ยว",
+            example:
+              'Response:\n{ "success": true, "data": { "categoryname":"..." } }',
+          },
+          {
+            method: "POST",
+            path: "/api/categories",
+            auth: "public",
+            module: "categories",
+            desc: "สร้างหมวดหมู่ใหม่",
+            example: 'Request:\n{ "categoryname": "เครื่องดื่ม" }',
+          },
+          {
+            method: "PUT",
+            path: "/api/categories/:id",
+            auth: "public",
+            module: "categories",
+            desc: "แก้ไขหมวดหมู่",
+            example: 'Request:\n{ "categoryname": "ชื่อใหม่" }',
+          },
+          {
+            method: "DELETE",
+            path: "/api/categories/:id",
+            auth: "public",
+            module: "categories",
+            desc: "ลบหมวดหมู่",
+            example: 'Response:\n{ "success": true }',
+          },
+
+          {
+            method: "GET",
+            path: "/api/carts",
+            auth: "user",
+            module: "carts",
+            desc: "ดูตะกร้าของตัวเอง",
+            example:
+              'Response:\n{ "success":true, "data":{ "items":[ { "productId":"...", "qty":2 } ] } }',
+          },
+          {
+            method: "POST",
+            path: "/api/carts",
+            auth: "user",
+            module: "carts",
+            desc: "เพิ่มสินค้าลงตะกร้า (ตรวจ stock)",
+            example: 'Request:\n{ "productId": "...", "quantity": 3 }',
+          },
+          {
+            method: "PATCH",
+            path: "/api/carts/quantity/:productId",
+            auth: "user",
+            module: "carts",
+            desc: "ปรับจำนวนแบบ delta (+/-)",
+            example:
+              'Request:\n{ "delta": 1 }   // เพิ่ม 1 ชิ้น\n{ "delta": -2 }  // ลด 2 ชิ้น',
+          },
+          {
+            method: "PUT",
+            path: "/api/carts",
+            auth: "user",
+            module: "carts",
+            desc: "ตั้งจำนวนสินค้าแบบ absolute",
+            example: 'Request:\n{ "productId": "...", "quantity": 5 }',
+          },
+          {
+            method: "POST",
+            path: "/api/carts/edit",
+            auth: "user",
+            module: "carts",
+            desc: "ตั้งจำนวนสินค้าแบบ absolute (alternative)",
+            example: 'Request:\n{ "productId": "...", "quantity": 5 }',
+          },
+          {
+            method: "POST",
+            path: "/api/carts/remove",
+            auth: "user",
+            module: "carts",
+            desc: "ลบสินค้าออกจากตะกร้า",
+            example: 'Request:\n{ "productId": "..." }',
+          },
+          {
+            method: "DELETE",
+            path: "/api/carts",
+            auth: "user",
+            module: "carts",
+            desc: "ล้างตะกร้าทั้งหมด",
+            example:
+              'Response:\n{ "success": true, "message": "ล้างตะกร้าแล้ว" }',
+          },
+          {
+            method: "POST",
+            path: "/api/carts/clear",
+            auth: "user",
+            module: "carts",
+            desc: "ล้างตะกร้าทั้งหมด (alternative)",
+            example: 'Response:\n{ "success": true }',
+          },
+
+          {
+            method: "POST",
+            path: "/api/orders/checkout",
+            auth: "user",
+            module: "orders",
+            desc: "สร้าง order จาก cart (ต้องมี address + payment method)",
+            example:
+              'Request:\n{ "addressId":"...", "paymentMethod":"credit_card" }\n\nResponse:\n{ "success":true, "data":{ "status":"Pending", "total":1234 } }',
+          },
+          {
+            method: "GET",
+            path: "/api/orders",
+            auth: "user",
+            module: "orders",
+            desc: "ดู orders ของตัวเอง",
+            example: 'Response:\n{ "success": true, "data": [ ...orders ] }',
+          },
+          {
+            method: "GET",
+            path: "/api/orders/all",
+            auth: "admin",
+            module: "orders",
+            desc: "ดู orders ทั้งหมด",
+            example: 'Response:\n{ "success": true, "data": [ ...allOrders ] }',
+          },
+          {
+            method: "GET",
+            path: "/api/orders/:orderId",
+            auth: "user",
+            module: "orders",
+            desc: "ดู order เดี่ยว",
+            example:
+              'Response:\n{ "success": true, "data": { "status":"Pending", "items":[...] } }',
+          },
+          {
+            method: "PUT",
+            path: "/api/orders/:orderId",
+            auth: "user",
+            module: "orders",
+            desc: "อัปเดต order (เปลี่ยน status, address ฯลฯ)",
+            example:
+              'Request:\n{ "status": "Paid" }\n\n(ใช้ MongoDB transaction สำหรับตัด/คืน stock)',
+          },
+
+          {
+            method: "GET",
+            path: "/api/admin/stats",
+            auth: "admin",
+            module: "admin",
+            desc: "Dashboard stats (products, customers, orders, revenue)",
+            example:
+              'Response:\n{ "success":true, "data":{ "totalProducts":100, "totalCustomers":50, "totalOrders":200, "revenue":50000 } }',
+          },
+          {
+            method: "GET",
+            path: "/api/admin/orders",
+            auth: "admin",
+            module: "admin",
+            desc: "ดู orders ทั้งหมด",
+            example: 'Response:\n{ "success": true, "data": [ ...allOrders ] }',
+          },
+          {
+            method: "GET",
+            path: "/api/admin/products",
+            auth: "admin",
+            module: "admin",
+            desc: "ดู products ทั้งหมด (รวม inactive)",
+            example:
+              'Response:\n{ "success": true, "data": [ ...allProducts ] }',
+          },
+        ];
+
+        function getMethodBadge(method) {
+          const m = method.toUpperCase();
+          if (m === "GET") return '<span class="badge badge-get">GET</span>';
+          if (m === "POST") return '<span class="badge badge-post">POST</span>';
+          if (m === "PUT") return '<span class="badge badge-put">PUT</span>';
+          if (m === "PATCH")
+            return '<span class="badge badge-patch">PATCH</span>';
+          if (m === "DELETE")
+            return '<span class="badge badge-delete">DELETE</span>';
+          return '<span class="badge">' + m + "</span>";
+        }
+
+        function getAuthBadge(auth) {
+          if (auth === "admin")
+            return '<span class="badge badge-auth-admin">🔒 admin</span>';
+          if (auth === "user")
+            return '<span class="badge badge-auth-user">👤 user</span>';
+          return '<span class="badge badge-auth-public">🌐 public</span>';
+        }
+
+        function renderApiTable(filter) {
+          const tbody = document.getElementById("apiTableBody");
+          let rows = "";
+          const filtered =
+            filter === "all"
+              ? apiData
+              : apiData.filter((r) => r.module === filter);
+          filtered.forEach((r, i) => {
+            const uid = "api-row-" + filter + "-" + i;
+            rows += `
+                <tr class="api-row" data-uid="${uid}" data-module="${r.module}">
+                  <td>${getMethodBadge(r.method)}</td>
+                  <td class="mono">${r.path}</td>
+                  <td>${getAuthBadge(r.auth)}</td>
+                  <td style="font-weight:600;font-size:0.78rem;color:var(--text3);">${r.module}</td>
+                  <td>${r.desc}</td>
+                </tr>
+                <tr class="expand-row" id="${uid}-expand">
+                  <td colspan="5">
+                    <div class="code-mini">${r.example.replace(/\n/g, "<br>")}</div>
+                  </td>
+                </tr>`;
+          });
+          tbody.innerHTML = rows;
+
+          // Re-bind click
+          tbody.querySelectorAll(".api-row").forEach((row) => {
+            row.addEventListener("click", function () {
+              const uid = this.getAttribute("data-uid");
+              const expandRow = document.getElementById(uid + "-expand");
+              if (expandRow) {
+                const isOpen = expandRow.classList.contains("show");
+                // Close all
+                tbody
+                  .querySelectorAll(".expand-row.show")
+                  .forEach((r) => r.classList.remove("show"));
+                tbody
+                  .querySelectorAll(".api-row.expanded")
+                  .forEach((r) => r.classList.remove("expanded"));
+                if (!isOpen) {
+                  expandRow.classList.add("show");
+                  this.classList.add("expanded");
+                }
+              }
+            });
+          });
+        }
+
+        // Init API table
+        renderApiTable("all");
+
+        // Filter pills
+        const filterPills = document.querySelectorAll(
+          "#apiFilterRow .filter-pill",
+        );
+        filterPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            filterPills.forEach((p) => p.classList.remove("active"));
+            pill.classList.add("active");
+            renderApiTable(pill.getAttribute("data-module"));
+          });
+        });
+
+        // ── Interactive File Tree ────────
+        const fileTreeData = [
+          {
+            path: "group5-ecommerce-backend-sprint3/",
+            type: "folder",
+            desc: "โฟลเดอร์หลักของโปรเจกต์",
+            indent: 0,
+          },
+          {
+            path: ".env",
+            type: "file",
+            desc: "เก็บตัวแปรสภาพแวดล้อม: MONGODB_URI, JWT_SECRET, PORT, NODE_ENV",
+            indent: 1,
+          },
+          {
+            path: "package.json",
+            type: "file",
+            desc: "Project dependencies และ scripts (dev, start, userseed)",
+            indent: 1,
+          },
+          {
+            path: "seed-users-mockdata.js",
+            type: "file",
+            desc: "สคริปต์สำหรับ Seed 10 users พร้อม address ทดสอบ",
+            indent: 1,
+          },
+          {
+            path: "src/",
+            type: "folder",
+            desc: "โฟลเดอร์ source code หลักของแอปพลิเคชัน",
+            indent: 1,
+          },
+          {
+            path: "src/server.js",
+            type: "file",
+            desc: "Entry point — เริ่มต้น Express server, เชื่อมต่อ DB, โหลด middleware และ routes",
+            indent: 2,
+          },
+          {
+            path: "src/config/",
+            type: "folder",
+            desc: "ไฟล์ตั้งค่าต่างๆ",
+            indent: 2,
+          },
+          {
+            path: "src/config/cors.config.js",
+            type: "file",
+            desc: "กำหนด allowed origins สำหรับ CORS",
+            indent: 3,
+          },
+          {
+            path: "src/config/mongoDB.js",
+            type: "file",
+            desc: "เชื่อมต่อ MongoDB โดยใช้ Mongoose",
+            indent: 3,
+          },
+          {
+            path: "src/middleware/",
+            type: "folder",
+            desc: "Middleware ต่างๆ ของ Express",
+            indent: 2,
+          },
+          {
+            path: "src/middleware/authUser.js",
+            type: "file",
+            desc: "JWT verify — อ่าน cookie, decode token, ตั้ง req.user + adminOnly guard สำหรับเช็ค role",
+            indent: 3,
+          },
+          {
+            path: "src/middleware/error.middleware.js",
+            type: "file",
+            desc: "Error handler กลาง — จัดการ CastError, ValidationError, Duplicate key และ error ทั่วไป",
+            indent: 3,
+          },
+          {
+            path: "src/middleware/rateLimiter.js",
+            type: "file",
+            desc: "Rate limiting — 500 requests ต่อ 15 นาที",
+            indent: 3,
+          },
+          {
+            path: "src/routes/",
+            type: "folder",
+            desc: "Router files สำหรับแต่ละ resource",
+            indent: 2,
+          },
+          {
+            path: "src/routes/index.js",
+            type: "file",
+            desc: "รวมทุก router และ mount บน path ต่างๆ",
+            indent: 3,
+          },
+          {
+            path: "src/routes/user.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/users/*",
+            indent: 3,
+          },
+          {
+            path: "src/routes/products.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/products/*",
+            indent: 3,
+          },
+          {
+            path: "src/routes/categories.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/categories/*",
+            indent: 3,
+          },
+          {
+            path: "src/routes/cart.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/carts/*",
+            indent: 3,
+          },
+          {
+            path: "src/routes/order.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/orders/*",
+            indent: 3,
+          },
+          {
+            path: "src/routes/admin.routes.js",
+            type: "file",
+            desc: "Routes สำหรับ /api/admin/*",
+            indent: 3,
+          },
+          {
+            path: "src/modules/",
+            type: "folder",
+            desc: "Business logic modules (MVC pattern)",
+            indent: 2,
+          },
+          {
+            path: "src/modules/user/",
+            type: "folder",
+            desc: "User module — model, controller, address sub-schema",
+            indent: 3,
+          },
+          {
+            path: "src/modules/user/user.model.js",
+            type: "file",
+            desc: "Schema: username, email, password, tel, role, address[]",
+            indent: 4,
+          },
+          {
+            path: "src/modules/user/user.controller.js",
+            type: "file",
+            desc: "CRUD + login/logout + จัดการ address",
+            indent: 4,
+          },
+          {
+            path: "src/modules/user/address.model.js",
+            type: "file",
+            desc: "Sub-schema สำหรับ address",
+            indent: 4,
+          },
+          {
+            path: "src/modules/products/",
+            type: "folder",
+            desc: "Products module",
+            indent: 3,
+          },
+          {
+            path: "src/modules/products/product.model.js",
+            type: "file",
+            desc: "Schema: name, price, categoryId, quantity, kcal, etc.",
+            indent: 4,
+          },
+          {
+            path: "src/modules/products/product.controller.js",
+            type: "file",
+            desc: "CRUD + filter + sort + paginate + soft delete",
+            indent: 4,
+          },
+          {
+            path: "src/modules/categories/",
+            type: "folder",
+            desc: "Categories module",
+            indent: 3,
+          },
+          {
+            path: "src/modules/categories/category.model.js",
+            type: "file",
+            desc: "Schema: categoryname",
+            indent: 4,
+          },
+          {
+            path: "src/modules/categories/categories.controller.js",
+            type: "file",
+            desc: "CRUD สำหรับหมวดหมู่",
+            indent: 4,
+          },
+          {
+            path: "src/modules/carts/",
+            type: "folder",
+            desc: "Carts module",
+            indent: 3,
+          },
+          {
+            path: "src/modules/carts/cart.model.js",
+            type: "file",
+            desc: "Schema: userId (unique), items[] (productId, qty, price, name, imageUrl)",
+            indent: 4,
+          },
+          {
+            path: "src/modules/carts/cart.controller.js",
+            type: "file",
+            desc: "CRUD + stock reservation logic — 6 actions: add, get, clear, edit, update, remove",
+            indent: 4,
+          },
+          {
+            path: "src/modules/order/",
+            type: "folder",
+            desc: "Order module",
+            indent: 3,
+          },
+          {
+            path: "src/modules/order/order.model.js",
+            type: "file",
+            desc: "Schema: userId, items[], address, subtotal, shippingFee, total, paymentMethod, status",
+            indent: 4,
+          },
+          {
+            path: "src/modules/order/orderItem.model.js",
+            type: "file",
+            desc: "Sub-schema: productId, productname, price, quantity",
+            indent: 4,
+          },
+          {
+            path: "src/modules/order/order.controller.js",
+            type: "file",
+            desc: "Create + status workflow with MongoDB transactions (deduct/return stock)",
+            indent: 4,
+          },
+          {
+            path: "src/modules/admin/",
+            type: "folder",
+            desc: "Admin module",
+            indent: 3,
+          },
+          {
+            path: "src/modules/admin/admin.controller.js",
+            type: "file",
+            desc: "Dashboard stats, orders, products",
+            indent: 4,
+          },
+          {
+            path: "src/modules/address/",
+            type: "folder",
+            desc: "(empty — reserved for future)",
+            indent: 3,
+          },
+          {
+            path: "src/modules/checkout/",
+            type: "folder",
+            desc: "(empty — reserved for future)",
+            indent: 3,
+          },
+          {
+            path: "src/utils/",
+            type: "folder",
+            desc: "Utility functions",
+            indent: 2,
+          },
+          {
+            path: "src/utils/stock.utils.js",
+            type: "file",
+            desc: "getGlobalUnitsReserved() — คำนวณ stock ที่ถูกจองทั่วระบบจาก Cart + Order Pending",
+            indent: 3,
+          },
+          {
+            path: "src/models/products/",
+            type: "folder",
+            desc: "(empty)",
+            indent: 2,
+          },
+          {
+            path: "src/testHTTP/",
+            type: "folder",
+            desc: "REST client test files (.rest)",
+            indent: 2,
+          },
+        ];
+
+        function buildFileTreeHTML() {
+          let html = "";
+          fileTreeData.forEach((item) => {
+            const prefix = " ".repeat(item.indent);
+            const isFolder = item.type === "folder";
+            const icon = isFolder ? "📂" : "📄";
+            const cls = isFolder ? "folder" : "file";
+            html += `<div style="cursor:pointer;" class="ft-item ${cls}" data-path="${item.path}" data-desc="${item.desc.replace(/"/g, "&quot;")}" data-type="${item.type}">${prefix}${icon} <span style="font-weight:${isFolder ? "600" : "400"}">${item.path.replace(/\/$/, "")}</span></div>`;
+          });
+          return html;
+        }
+
+        const fileTreeContainer = document.getElementById(
+          "interactiveFileTree",
+        );
+        const fileDescPanel = document.getElementById("fileDescPanel");
+        if (fileTreeContainer) {
+          fileTreeContainer.innerHTML = buildFileTreeHTML();
+          fileTreeContainer.querySelectorAll(".ft-item").forEach((el) => {
+            el.addEventListener("click", function (e) {
+              e.stopPropagation();
+              const path = this.getAttribute("data-path");
+              const desc = this.getAttribute("data-desc");
+              const type = this.getAttribute("data-type");
+              const icon = type === "folder" ? "📂" : "📄";
+              fileDescPanel.innerHTML = `<span class="fname">${icon} ${path}</span><div class="fdesc">${desc}</div>`;
+              // Highlight
+              fileTreeContainer
+                .querySelectorAll(".ft-item")
+                .forEach((e) => (e.style.background = ""));
+              this.style.background = "var(--primary-light)";
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
